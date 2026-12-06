@@ -1,0 +1,11 @@
+._*
+.DS_Store
+node_modules/
+dist/
+dist-offline/
+dist-skill/
+coverage/
+*.local
+__pycache__/
+*.pyc
+release-artifacts/

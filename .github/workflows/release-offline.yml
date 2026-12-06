@@ -1,0 +1,65 @@
+# Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+#
+# Public-mirror release workflow for 智刃对决 · QUIZ CLASH.
+# Triggered by pushing a `v*` tag: verify the build, package the offline bundle,
+# and attach the zip / checksum / single-file HTML to the GitHub Release.
+
+name: Release Offline Bundle
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify (tests + typecheck + online + offline builds)
+        run: npm run check
+
+      - name: Package offline bundle
+        run: npm run package:offline
+
+      - name: Collect release assets
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_PATH="$(ls release-artifacts/quiz-clash-offline-v*.zip | head -n 1)"
+          SHA_PATH="${ZIP_PATH}.sha256"
+          test -f "$SHA_PATH"
+          cp dist-offline/index.html "release-artifacts/quiz-clash-${TAG}-offline.html"
+          {
+            echo "ZIP_PATH=$ZIP_PATH"
+            echo "SHA_PATH=$SHA_PATH"
+            echo "HTML_PATH=release-artifacts/quiz-clash-${TAG}-offline.html"
+          } >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            "$ZIP_PATH" \
+            "$SHA_PATH" \
+            "$HTML_PATH" \
+            --title "智刃对决 · QUIZ CLASH ${GITHUB_REF_NAME}" \
+            --notes "离线解压即用包与单文件 HTML 已附带在本次 Release 中。下载 zip 解压后双击 HTML 即可断网游玩；如只需单文件，可直接下载 quiz-clash-${GITHUB_REF_NAME}-offline.html。授权协议：CC BY-NC-SA 4.0（Copyright (c) 2026 lhong）。" \
+            --verify-tag

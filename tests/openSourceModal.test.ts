@@ -1,0 +1,104 @@
+// Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, test } from 'vitest'
+import { OpenSourceModal } from '../src/components/OpenSourceModal'
+import { ArcadeIcon } from '../src/components/ui/ArcadeIcon'
+import {
+  APP_AUTHOR,
+  APP_LICENSE,
+  APP_LICENSE_LABEL,
+  OSS_OFFLINE_DOWNLOAD_URL,
+  OSS_REPO_URL,
+  OSS_SKILL_DIR_URL,
+  OSS_SOURCE_ZIP_URL,
+  createQuizClashMeta,
+} from '../src/config/ossInfo'
+
+const noop = () => {}
+
+function renderModal(): string {
+  return renderToStaticMarkup(createElement(OpenSourceModal, { open: true, onClose: noop }))
+}
+
+describe('OSS / offline entry (v1.11.0)', () => {
+  test('exposes the exact author / license / repository constants', () => {
+    expect(APP_AUTHOR).toBe('lhong')
+    expect(APP_LICENSE).toBe('CC-BY-NC-SA-4.0')
+    expect(APP_LICENSE_LABEL).toBe('CC BY-NC-SA 4.0')
+    expect(OSS_REPO_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash')
+    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/releases/latest')
+    expect(OSS_SOURCE_ZIP_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/archive/refs/heads/main.zip')
+    expect(OSS_SKILL_DIR_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder')
+  })
+
+  test('createQuizClashMeta returns immutable window metadata', () => {
+    const meta = createQuizClashMeta('1.11.0', 'abc1234')
+    expect(meta).toEqual({
+      app: 'quiz-clash',
+      version: '1.11.0',
+      sha: 'abc1234',
+      author: 'lhong',
+      license: 'CC-BY-NC-SA-4.0',
+      repo: OSS_REPO_URL,
+    })
+    expect(Object.isFrozen(meta)).toBe(true)
+  })
+
+  test('renders custom code-repo / external-link SVG icons (no emoji)', () => {
+    for (const name of ['code-repo', 'external-link'] as const) {
+      const html = renderToStaticMarkup(createElement(ArcadeIcon, { name, size: 18 }))
+      expect(html).toContain('<svg ')
+      expect(html).toContain('viewBox="0 0 24 24"')
+      expect(html).toContain(`data-icon="${name}"`)
+      expect(html).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u)
+    }
+  })
+
+  test('modal renders title, copyright badge, license points and 4 safe external links', () => {
+    const html = renderModal()
+    expect(html).toContain('开源与离线版 · 智刃对决')
+    expect(html).toContain('2026 lhong')
+    expect(html).toContain('CC BY-NC-SA 4.0')
+    expect(html).toContain('role="dialog"')
+    expect(html).toContain('aria-modal="true"')
+
+    // License three-point cards.
+    expect(html).toContain('data-icon="check"')
+    expect(html).toContain('data-icon="sparkle"')
+    expect(html).toContain('data-icon="shield"')
+    expect(html).toContain('个人学习、家庭亲子、学校教师课堂免费给学生使用')
+    expect(html).toContain('二次修改或再分发须同等采用 CC BY-NC-SA 4.0 开源并保留 lhong 署名')
+    expect(html).toContain('禁止售卖、嵌入收费产品/课程或商业二次开发')
+
+    // Four download cards, all opening in a new tab with a safe rel.
+    for (const url of [OSS_REPO_URL, OSS_OFFLINE_DOWNLOAD_URL, OSS_SOURCE_ZIP_URL, OSS_SKILL_DIR_URL]) {
+      expect(html).toContain(`href="${url}"`)
+    }
+    const anchors = html.match(/<a [^>]*href="https:\/\/github\.com\/kbtime\/zhiren-quiz-clash[^"]*"[^>]*>/g) ?? []
+    expect(anchors).toHaveLength(4)
+    for (const anchor of anchors) {
+      expect(anchor).toContain('target="_blank"')
+      expect(anchor).toContain('rel="noopener noreferrer"')
+    }
+    expect(html).toContain('解压双击 HTML，老电脑 / 触控电视断网即玩')
+    expect(html).toContain('直接打包主分支源码')
+  })
+
+  test('file:// protocol renders the offline-mode hint, http(s) does not', () => {
+    const originalWindow = (globalThis as { window?: unknown }).window
+    try {
+      ;(globalThis as { window?: unknown }).window = { location: { protocol: 'file:' } }
+      expect(renderModal()).toContain('当前正在本地离线模式运行，联网后可通过上方链接获取最新版与源码。')
+      ;(globalThis as { window?: unknown }).window = { location: { protocol: 'https:' } }
+      expect(renderModal()).not.toContain('当前正在本地离线模式运行')
+    } finally {
+      ;(globalThis as { window?: unknown }).window = originalWindow
+    }
+  })
+
+  test('closed modal renders nothing', () => {
+    expect(renderToStaticMarkup(createElement(OpenSourceModal, { open: false, onClose: noop }))).toBe('')
+  })
+})

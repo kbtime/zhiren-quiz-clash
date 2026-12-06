@@ -1,0 +1,53 @@
+智刃对决 · QUIZ CLASH
+Copyright (c) 2026 lhong
+
+This product is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0).
+
+You are free to share and adapt the material for non-commercial purposes,
+provided that you give appropriate credit to lhong, provide a link to the
+license, indicate if changes were made, and distribute your contributions
+under the same license.
+
+Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+See the LICENSE file in the repository root for the complete Chinese usage
+scope and the full English legal code.
+
+Commercial use is prohibited without prior written permission from lhong.
+For commercial licensing, please contact lhong directly.
+
+--------------------------------------------------------------------------------
+Third-Party Open Source Components
+--------------------------------------------------------------------------------
+
+React
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+  License: MIT
+  https://github.com/facebook/react
+
+React DOM
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+  License: MIT
+  https://github.com/facebook/react
+
+Vite
+  Copyright (c) 2019-present, Yuxi (Evan) You and Vite contributors.
+  License: MIT
+  https://github.com/vitejs/vite
+
+@fontsource-variable/oswald
+  Copyright (c) Fontsource contributors.
+  Oswald font Copyright (c) The Oswald Project Authors.
+  License: SIL Open Font License 1.1 (SIL OFL-1.1)
+  https://github.com/fontsource/fontsource
+  https://github.com/googlefonts/OswaldFont
+
+--------------------------------------------------------------------------------
+Notes
+--------------------------------------------------------------------------------
+
+The CC BY-NC-SA 4.0 license above applies to the original work of lhong in this
+repository. Third-party components remain under their respective licenses as
+listed above; nothing in this NOTICE limits the rights granted by those
+third-party licenses for those components.

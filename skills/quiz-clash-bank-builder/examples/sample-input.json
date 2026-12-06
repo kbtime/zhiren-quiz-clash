@@ -1,0 +1,89 @@
+{
+  "name": "全学科格斗快答示范题库",
+  "questions": [
+    {
+      "question": "“accelerate” 的中文意思是？",
+      "options": ["加速；促进", "减速；放慢", "庆祝；赞美", "积累；收集"],
+      "answer": "A",
+      "speechText": "accelerate",
+      "phonetic": "/əkˈseləreɪt/",
+      "tag": "英语核心词",
+      "difficulty": "困难",
+      "explanation": "accelerate 表示“加速、促进”，常见词根 celer- 表示速度。"
+    },
+    {
+      "question": "“resilient” 最贴切的释义是？",
+      "options": ["脆弱易碎的", "有韧性的；能复原的", "沉默寡言的", "犹豫不决的"],
+      "answer": "B",
+      "speechText": "resilient",
+      "phonetic": "/rɪˈzɪliənt/",
+      "tag": "英语高频词",
+      "difficulty": "中等",
+      "explanation": "resilient 指材料有弹性或人在逆境中恢复力强、有韧性。"
+    },
+    {
+      "question": "把 3/4 化为小数等于多少？",
+      "options": ["0.25", "0.5", "0.75", "1.25"],
+      "answer": "C",
+      "tag": "分数与小数",
+      "difficulty": "简单",
+      "explanation": "3 ÷ 4 = 0.75，验证 3/4 在表格中保持文本格式不被转成日期。"
+    },
+    {
+      "question": "1/2 + 1/4 的最简分数结果是？",
+      "options": ["1/6", "2/6", "4/3", "3/4"],
+      "answer": "D",
+      "tag": "分数加法",
+      "difficulty": "简单",
+      "explanation": "通分得 2/4 + 1/4 = 3/4，选项 3/4 与 1/6 均为纯文本。"
+    },
+    {
+      "question": "足球赛主场 1 分、客场 2 分常记为？",
+      "options": ["1-2", "2-1", "1/2", "1.2"],
+      "answer": "A",
+      "tag": "文本防日期变形",
+      "difficulty": "简单",
+      "explanation": "常规主客场比分记作 1-2，验证表格不会将其自动改为 1 月 2 日。"
+    },
+    {
+      "question": "经典特工代号补齐三位前导零应写作？",
+      "options": ["7", "07", "007", "0007"],
+      "answer": "C",
+      "tag": "前导零保留",
+      "difficulty": "简单",
+      "explanation": "三位代号保留前导零写作 007，验证文本单元格不吞前导零。"
+    },
+    {
+      "question": "HTML 中对应符号 & 的字符实体是？",
+      "options": ["&lt; (<)", "&amp; (&)", "&gt; (>)", "&quot; (\")"],
+      "answer": "B",
+      "tag": "计算机基础",
+      "difficulty": "中等",
+      "explanation": "XML/HTML 中 < 对应 &lt;、> 对应 &gt;、& 对应 &amp;，验证特殊符号转义无损。"
+    },
+    {
+      "question": "成语“破釜沉舟”对应的历史人物是？",
+      "options": ["项羽", "刘邦", "韩信", "张良"],
+      "answer": "A",
+      "tag": "成语典故",
+      "difficulty": "中等",
+      "explanation": "巨鹿之战中，项羽渡河后砸破饭锅、凿沉渡船以示决死一战。"
+    },
+    {
+      "question": "Python 列表 [1, 2, 3] 调用 len() 返回？",
+      "options": ["2", "3", "4", "报错"],
+      "answer": "B",
+      "tag": "编程入门",
+      "difficulty": "中等",
+      "explanation": "列表 \"[1, 2, 3]\" 共含 3 个元素，含英文逗号与双引号验证 RFC 4180 转义。"
+    },
+    {
+      "question": "声音在下列哪种介质中传播最快？",
+      "options": ["真空", "空气", "纯水", "钢铁"],
+      "answer": "D",
+      "tag": "物理声学",
+      "difficulty": "困难",
+      "explanation": "通常声速满足 固体 > 液体 > 气体，且真空不能传声，因此钢铁中最快。"
+    }
+  ]
+}

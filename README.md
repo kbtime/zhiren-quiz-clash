@@ -1,0 +1,135 @@
+# 智刃对决 · QUIZ CLASH
+
+> 全学科跨级答题格斗 · 纯前端 · 零后端 · 断网可玩
+
+《智刃对决 · QUIZ CLASH》是一款把「答题」和「街机格斗」揉在一起的本地双人 / 单机对战游戏：
+答对出招连击、答错锁盘回血、满 4 格能量手动引爆必杀。零后端、零账号、纯本地运行，
+专为教室触控大屏、家庭亲子与老旧电脑设计。
+
+- 在线体验：<https://zhiren.17m.top/>
+- 开源仓库：<https://github.com/kbtime/zhiren-quiz-clash>
+- 离线解压即用包：<https://github.com/kbtime/zhiren-quiz-clash/releases/latest>
+- 作者：lhong · 协议：CC BY-NC-SA 4.0（非商业 · 相同方式共享）
+
+---
+
+## 特性一览（v1.11.0）
+
+- **6 位潮流斗士**：星语、凌风、赤焰、雷盾、零号机、小闪电，全员 4 姿态专属精灵与差异化必杀 VFX。
+- **零依赖 Canvas 2D 舞台**：无 PixiJS / 无 WebGL 依赖，进战仅按需加载当前 2 位斗士贴图，低端设备也能稳定 60 FPS。
+- **双人对战 + 单机 AI**：左右独立题库公平对决；单机模式提供新手 / 进阶 / 宗师 3 档拟人 AI。
+- **完整赛制与规则**：BO1 / BO3、4 档血量、0.5x–2.0x 伤害倍率、答错回血、必杀 5s 限时防囤积。
+- **街机音频**：战斗 BGM + 选角大厅 BGM 双曲目、必杀喊招、KO 播报、分层打击音效，全部本地内联。
+- **零依赖题库解析**：内置 `microXlsx` 手写 OOXML 解析器，支持 `.xlsx` / `.csv` / `.json` 导入、查重、校验与模板下载。
+- **老旧浏览器深度兼容**：针对 Chrome 80+ / Safari 14+ 做了完整降级——纯 JS RFC1951 raw-inflate 回退、`FileReader` 文件读取回退、`decodeAudioData` 回调 / Promise 双形态兼容、CSS `vh` / 传统定位 / 静态色彩回退。
+- **离线解压发行包**：`npm run package:offline` 生成单文件离线 HTML + 使用说明 + 示例题库 + 协议的 zip，双击即玩、`file://` 零外部请求。
+
+---
+
+## 离线解压即用（电脑 / 希沃触控电视）
+
+1. 打开 [Releases](https://github.com/kbtime/zhiren-quiz-clash/releases/latest)，下载 `quiz-clash-offline-v*.zip`。
+2. 解压到任意本地文件夹。
+3. 双击「智刃对决-直接双击打开.html」，无需联网、无需安装任何运行时。
+4. 教室希沃等触控大屏建议按 `F11` 进入全屏；支持双人同屏多点触控。
+
+离线单文件版本会把角色图、音频与样式全部内联进 HTML，`file://` 协议下不会产生任何外部
+资源请求，因此断网、旧电脑、教室大屏都可以直接玩。
+
+> 提示：浏览器本地存储空间有限，重装系统、清理浏览器数据或移动文件都可能导致自定义题库
+> 丢失。请在「题库管理中心 → 备份 / 迁移」中定期执行「全量备份导出」，将 `.json` 备份另存
+> 到网盘或 U 盘。
+
+---
+
+## 本地开发
+
+环境要求：Node.js `^22.12.0`（npm 10+）。
+
+```bash
+npm ci                 # 安装依赖
+npm run dev            # 本地开发服务器
+npm run test           # Vitest 单元测试
+npm run typecheck      # TypeScript 类型检查
+npm run build          # 在线静态构建 -> dist/
+npm run build:offline  # 离线单文件构建 -> dist-offline/index.html
+npm run check          # 测试 + 类型检查 + 在线构建 + 离线构建
+npm run package:offline # 打包 release-artifacts/quiz-clash-offline-v<version>.zip + .sha256
+```
+
+打包脚本只依赖 Python 3 标准库（零 `pip` 依赖）：
+
+```bash
+python3 scripts/package-offline-bundle.py --build
+```
+
+---
+
+## 自定义题库
+
+在首页进入「题库管理中心」即可导入 `.xlsx` / `.csv` / `.json`：
+
+- 列顺序建议：`题目 / 选项A / 选项B / 选项C / 选项D / 答案`，可选 `朗读文本 / 标签 / 难度 / 解析 / 音标`。
+- 答案列填写 `A` / `B` / `C` / `D`；每套题库至少需要 4 道有效题目。
+- 导入时自动完成重名与题干查重、格式校验、逐行错误定位，并支持单题编辑、屏蔽、分页检索与全量备份迁移。
+- 示例模板见 `skills/quiz-clash-bank-builder/examples/`。
+
+### AI 制题 Skill
+
+仓库内置零依赖的 AI 制题 Skill `skills/quiz-clash-bank-builder`：把笔记、Markdown、TXT、PDF、
+Word 等资料交给 AI，即可批量生成 100% 通过导入校验的题库文件。
+
+- Skill 目录：<https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder>
+- 安装与自检说明见该目录下 `INSTALL.md`，构建脚本为 `scripts/build_bank.py`（仅需 Python 3.9+ 标准库）。
+
+---
+
+## 操作说明
+
+| 操作 | 玩家 1（左） | 玩家 2（右） |
+| --- | --- | --- |
+| 选择 A / B / C / D | `A` `S` `D` `F` | `J` `K` `L` `;` |
+| 引爆必杀 | `W` | `I` |
+| 暂停 / 防偷看 | `Esc` | `Esc` |
+
+触屏设备上，双方可直接点击各自半屏的选项按钮与必杀能量球，支持多点触控。
+
+---
+
+## 授权协议（CC BY-NC-SA 4.0）
+
+Copyright (c) 2026 lhong
+
+本项目除另有注明外，均以 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International（CC BY-NC-SA 4.0）** 协议授权。完整法律条文见仓库根目录 [`LICENSE`](LICENSE)，
+第三方组件许可见 [`NOTICE`](NOTICE)。
+
+**允许**
+
+- 个人学习与自用；
+- 家庭亲子非商业使用；
+- 学校 / 机构教师在课堂中直接面向学生免费教学使用；
+- 非商业学术研究。
+
+**强传染（ShareAlike）**
+
+任何修改、二次开发或重新分发，必须继续以 CC BY-NC-SA 4.0 相同协议公开源码，并完整保留
+原作者 `lhong` 的版权署名与声明。
+
+**禁止商业使用（NonCommercial）**
+
+严禁直接或变相售卖本软件或其衍生版本；严禁嵌入收费教育产品、SaaS、付费课程平台；严禁用于
+商业外包开发；严禁抹除或篡改 `lhong` 版权信息。如需商业授权，须单独联系作者 `lhong`。
+
+---
+
+## 第三方开源组件
+
+| 组件 | 许可 |
+| --- | --- |
+| React / React DOM | MIT |
+| Vite | MIT |
+| @fontsource-variable/oswald | SIL OFL-1.1 |
+
+完整声明见 [`NOTICE`](NOTICE)。第三方组件仍适用其各自许可，本项目的 CC BY-NC-SA 4.0
+授权不改变这些第三方组件原有的权利与义务。
