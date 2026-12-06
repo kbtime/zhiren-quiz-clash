@@ -28,6 +28,7 @@ from typing import List, Optional, Sequence, Tuple
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 TOP_DIR_TEMPLATE = "quiz-clash-offline-v{version}"
 HTML_NAME = "智刃对决-直接双击打开.html"
+GUIDE_NAME = "使用指南.html"
 README_NAME = "使用说明.txt"
 SAMPLE_DIR = "示例题库模板"
 FIXED_AUTHOR = "lhong"
@@ -59,6 +60,10 @@ def usage_guide(version: str) -> str:
 版本：v{version}
 版权：Copyright (c) 2026 {FIXED_AUTHOR}
 协议：{FIXED_LICENSE}（知识共享 署名-非商业性使用-相同方式共享 4.0 国际）
+
+可双击《{GUIDE_NAME}》查看图文版完整手册（8 大模块：快速上手 / 首页功能 / 备战大厅 /
+对战机制 / PVE 拟人 AI / 题库管理 / AI 一键出题 / FAQ 与授权），也可在游戏首页右上角
+点击「使用指南」随时打开同一份在线交互版指南。
 
 ================================================================================
 一、电脑 / 希沃触控大屏 双击打开步骤
@@ -162,6 +167,7 @@ def collect_entries(
 
     entries: List[Tuple[str, Path]] = [
         (f"{top}/{HTML_NAME}", dist_html),
+        (f"{top}/{GUIDE_NAME}", repo_root / "oss" / "user-guide.html"),
         (f"{top}/{SAMPLE_DIR}/sample-bank.csv", sample_csv),
         (f"{top}/{SAMPLE_DIR}/sample-bank.xlsx", sample_xlsx),
         (f"{top}/LICENSE", license_file),

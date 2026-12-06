@@ -1,7 +1,7 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import type { CSSProperties, FocusEvent, PointerEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { OpenSourceModal } from '../components/OpenSourceModal'
 import { ArcadeIcon } from '../components/ui/ArcadeIcon'
 import { APP_LICENSE_LABEL, OSS_OFFLINE_DOWNLOAD_URL, OSS_REPO_URL, OSS_SOURCE_ZIP_URL } from '../config/ossInfo'
@@ -20,6 +20,11 @@ import {
 function isHoverCapablePointer(event?: Pick<PointerEvent<HTMLElement>, 'pointerType'>): boolean {
   return event?.pointerType === 'mouse' || event?.pointerType === 'pen'
 }
+
+// Lazy split so the full 8-chapter guide never enters the homepage first-load bundle.
+const UserGuideModal = lazy(() =>
+  import('../components/UserGuideModal').then((m) => ({ default: m.UserGuideModal })),
+)
 
 const LOGO_SPARKS = [
   { id: 's1', x: '2%', y: '10%', size: 9, color: '#FACC15', delay: '0s' },
@@ -70,6 +75,7 @@ export function HomePage({
   const [ultId, setUltId] = useState<CharacterId | null>(null)
   const [glintNonce, setGlintNonce] = useState(0)
   const [ossModalOpen, setOssModalOpen] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const ultTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pointerHoverIdRef = useRef<CharacterId | null>(null)
   const lastPointerTypeRef = useRef<string | null>(null)
@@ -261,6 +267,15 @@ export function HomePage({
           <span className="feature-pill">纯网页离线可玩 · 60 FPS 极速引擎 · 触控大屏 / 双人键盘</span>
         </div>
         <div className="topbar-right">
+          <button
+            type="button"
+            className="top-action-btn top-action-guide"
+            onClick={() => setGuideOpen(true)}
+            title="打开《智刃对决 · QUIZ CLASH》系统使用指南（8 大模块图文速查）"
+          >
+            <ArcadeIcon name="book-open" size={16} />
+            <span>使用指南</span>
+          </button>
           <button
             type="button"
             className="top-action-btn top-action-oss"
@@ -532,6 +547,11 @@ export function HomePage({
           <ArcadeIcon name="volume-on" size={14} className="arcade-icon-inline" />
           <span className="home-footer-note">首次点击任意入口自动解锁街机分层音效 · 零后端纯本地离线运行</span>
           <span className="home-footer-links" aria-label="开源与离线版快捷入口">
+            <button type="button" className="home-footer-link home-footer-guide" onClick={() => setGuideOpen(true)}>
+              <ArcadeIcon name="book-open" size={12} className="arcade-icon-inline" />
+              <span>使用指南</span>
+            </button>
+            <span className="home-footer-sep" aria-hidden="true">·</span>
             <a className="home-footer-link" href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">开源仓库</a>
             <span className="home-footer-sep" aria-hidden="true">·</span>
             <a className="home-footer-link" href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">离线解压包</a>
@@ -551,6 +571,12 @@ export function HomePage({
 
       {ossModalOpen && (
         <OpenSourceModal open={ossModalOpen} onClose={() => setOssModalOpen(false)} />
+      )}
+
+      {guideOpen && (
+        <Suspense fallback={null}>
+          <UserGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+        </Suspense>
       )}
     </main>
   )

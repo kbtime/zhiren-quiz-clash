@@ -43,6 +43,7 @@ const UI_ICONS: readonly ArcadeIconName[] = [
   'close',
   'code-repo',
   'external-link',
+  'book-open',
 ]
 
 // Matches all Extended_Pictographic / system Emoji ranges plus retired rough UI glyphs (⬡ / ⌂ / ◖)) / ϟ / ⤢ / ⤡ / ✓ etc.)
@@ -63,13 +64,13 @@ function collectSourceFiles(dir: string): string[] {
 }
 
 describe('ArcadeIcon custom SVG icon kit', () => {
-  test('exports all 33 unique icon names (6 hero + 27 UI)', () => {
-    expect(ARCADE_ICON_NAMES).toHaveLength(33)
-    expect(new Set(ARCADE_ICON_NAMES).size).toBe(33)
+  test('exports all 34 unique icon names (6 hero + 28 UI)', () => {
+    expect(ARCADE_ICON_NAMES).toHaveLength(34)
+    expect(new Set(ARCADE_ICON_NAMES).size).toBe(34)
     expect([...HERO_ICONS, ...UI_ICONS]).toEqual([...ARCADE_ICON_NAMES])
   })
 
-  test('renders non-empty pure vector <svg> with proper viewBox and aria-hidden for all 33 icons', () => {
+  test('renders non-empty pure vector <svg> with proper viewBox and aria-hidden for all 34 icons', () => {
     const heroSet = new Set<ArcadeIconName>(HERO_ICONS)
     for (const name of ARCADE_ICON_NAMES) {
       const html = renderToStaticMarkup(createElement(ArcadeIcon, { name, size: 20 }))

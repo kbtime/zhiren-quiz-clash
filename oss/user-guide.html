@@ -1,0 +1,1167 @@
+<!-- Copyright (c) 2026 lhong | Quiz Clash (智刃对决) User Guide | CC-BY-NC-SA-4.0 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="lhong">
+  <meta name="copyright" content="Copyright (c) 2026 lhong (CC BY-NC-SA 4.0)">
+  <title>《智刃对决 · QUIZ CLASH》系统完整使用指南（v1.14.0）</title>
+  <style>
+    :root {
+      --bg-base: #070a12;
+      --bg-surface: #0f1523;
+      --bg-card: #141c2e;
+      --bg-card-hi: #1a243a;
+      --border-soft: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.42);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --purple: #a855f7;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse 900px 460px at 18% -4%, rgba(239, 68, 68, 0.16), transparent 65%),
+        radial-gradient(ellipse 760px 420px at 86% 6%, rgba(56, 189, 248, 0.12), transparent 65%),
+        var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { color: #fde68a; text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #fde68a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Layout */
+    .app-layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 28px;
+      padding: 26px 24px 72px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 22px;
+      align-self: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      max-height: calc(100vh - 44px);
+      overflow-y: auto;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b1218, #141c2e);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-mini strong { display: block; font-size: 16px; color: #fff; letter-spacing: 0.04em; }
+    .brand-mini span { display: block; font-size: 11.5px; color: var(--gold); font-weight: 700; }
+
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 0 0 8px 8px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      text-decoration: none;
+    }
+    .toc-link.active {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fff;
+    }
+    .toc-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .side-btn:hover { text-decoration: none; }
+    .side-btn-red { background: #dc2626; color: #fff; border: 1px solid #f87171; }
+    .side-btn-red:hover { background: #ef4444; color: #fff; }
+    .side-btn-ghost { background: #182135; color: #e2e8f0; border: 1px solid var(--border-strong); }
+    .side-btn-ghost:hover { border-color: var(--gold); color: #fef08a; }
+
+    /* Main content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b111a 0%, #101729 52%, #0c1424 100%);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 32px 32px 28px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.13);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.2;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 span {
+      color: var(--red);
+      font-weight: 900;
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      max-width: 780px;
+      color: var(--text-sub);
+      font-size: 15px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .pill strong { color: var(--gold); }
+
+    /* Section cards */
+    .section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      scroll-margin-top: 20px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sec-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: #fff;
+    }
+    .sec-head p {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--red);
+    }
+    p { margin: 0 0 12px; color: var(--text-sub); font-size: 14.5px; }
+
+    /* Grids & cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .card-red { border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(180deg, rgba(239, 68, 68, 0.1), var(--bg-card)); }
+    .card-gold { border-color: rgba(250, 204, 21, 0.4); background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--bg-card)); }
+    .card-cyan { border-color: rgba(56, 189, 248, 0.4); background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--bg-card)); }
+    .card-emerald { border-color: rgba(16, 185, 129, 0.4); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--bg-card)); }
+    .card h4 { margin: 0 0 8px; font-size: 15.5px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .tag-red { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .tag-gold { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(250, 204, 21, 0.45); }
+    .tag-cyan { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .tag-emerald { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-box strong { display: block; font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .step-box p { font-size: 13.5px; margin: 0; color: var(--text-sub); }
+
+    /* Fighter cards */
+    .fighter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--fc);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .fighter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .fighter-name { font-size: 16.5px; font-weight: 800; color: #fff; }
+    .fighter-title { font-size: 12px; color: var(--fc); font-weight: 700; }
+    .fighter-meta { font-size: 12.5px; color: var(--text-sub); margin-bottom: 6px; }
+    .fighter-meta strong { color: #fff; }
+    .fighter-quote { font-size: 12px; color: var(--text-muted); font-style: italic; margin: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th {
+      background: #172035;
+      color: #f8fafc;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--text-sub);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    td strong { color: #fff; }
+
+    /* Keycaps */
+    .keymap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    kbd {
+      display: inline-grid;
+      place-items: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #24304a, #151d30);
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 3px 0 #090d17;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    kbd.ult-key {
+      background: linear-gradient(180deg, #b91c1c, #7f1d1d);
+      border-color: #f87171;
+      color: #fef08a;
+    }
+    .key-label { font-size: 13px; color: var(--text-muted); margin-right: 8px; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 13.8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+    }
+    .callout-tip { border-left: 4px solid var(--emerald); background: rgba(16, 185, 129, 0.08); }
+    .callout-warn { border-left: 4px solid var(--gold); background: rgba(250, 204, 21, 0.08); }
+    .callout-danger { border-left: 4px solid var(--red); background: rgba(239, 68, 68, 0.08); }
+    .callout strong { color: #fff; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Code block & copy */
+    .code-box {
+      position: relative;
+      background: #090d17;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: #1e293b;
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; color: #fff; }
+
+    /* FAQ */
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #fff;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; font-size: 13.8px; color: var(--text-sub); }
+
+    ul.clean { margin: 8px 0 12px; padding-left: 20px; color: var(--text-sub); font-size: 14px; }
+    ul.clean li { margin-bottom: 6px; }
+    ul.clean strong { color: #fff; }
+
+    footer.page-foot {
+      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .app-layout { grid-template-columns: 1fr; padding: 16px 14px 48px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .steps, .keymap-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 26px; }
+      .section { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Sticky Navigation -->
+    <aside class="sidebar" aria-label="指南目录">
+      <div class="brand-mini">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="#ef4444" stroke="#facc15" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong>智刃对决</strong>
+          <span>QUIZ CLASH · v1.14.0</span>
+        </div>
+      </div>
+
+      <p class="toc-title">目录导航</p>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#quickstart"><span class="toc-num">01</span>快速上手（在线 / 离线）</a></li>
+        <li><a class="toc-link" href="#home"><span class="toc-num">02</span>首页功能与顶栏控制</a></li>
+        <li><a class="toc-link" href="#lobby"><span class="toc-num">03</span>备战大厅：选角与规则</a></li>
+        <li><a class="toc-link" href="#battle"><span class="toc-num">04</span>对战机制与双端操作</a></li>
+        <li><a class="toc-link" href="#pve-ai"><span class="toc-num">05</span>PVE 拟人 AI 深度详解</a></li>
+        <li><a class="toc-link" href="#banks"><span class="toc-num">06</span>题库管理、编辑与备份</a></li>
+        <li><a class="toc-link" href="#ai-skill"><span class="toc-num">07</span>AI 一键出题 Skill 指南</a></li>
+        <li><a class="toc-link" href="#faq"><span class="toc-num">08</span>常见问题与开源协议</a></li>
+      </ul>
+
+      <div class="sidebar-foot">
+        <a class="side-btn side-btn-red" href="https://zhiren.17m.top/" target="_blank" rel="noopener noreferrer">打开在线版</a>
+        <a class="side-btn side-btn-ghost" href="https://zhiren.17m.top/downloads/" target="_blank" rel="noopener noreferrer">国内高速下载中心</a>
+        <a class="side-btn side-btn-ghost" href="https://github.com/kbtime/zhiren-quiz-clash" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+      </div>
+    </aside>
+
+    <!-- Main Guide Body -->
+    <main class="main">
+      <!-- Hero Banner -->
+      <header class="hero">
+        <span class="hero-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" stroke="#facc15" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          系统完整操作手册 · 适用 v1.14.0 在线版 &amp; 离线解压版
+        </span>
+        <h1>《智刃对决 <span>· QUIZ CLASH</span>》使用指南</h1>
+        <p class="hero-desc">
+          一款<strong>纯前端、零后端、断网即玩</strong>的全学科跨级答题格斗网页游戏。专为教室希沃触控大屏、家庭亲子同屏 PK 与电脑单机闯关设计：支持左右独立题库、手动伤害平衡、6 位专属斗士、拟人博弈 AI 与自定义 Excel / CSV / JSON 题库导入。
+        </p>
+        <div class="hero-pills">
+          <span class="pill">在线直达：<strong>zhiren.17m.top</strong></span>
+          <span class="pill">离线包体积：<strong>仅 1.32 MiB</strong></span>
+          <span class="pill">浏览器兼容：<strong>Chrome 80+ / Safari 14+</strong></span>
+          <span class="pill">协议：<strong>CC BY-NC-SA 4.0（课堂免费）</strong></span>
+        </div>
+      </header>
+
+      <!-- Section 1: Quick Start -->
+      <section class="section" id="quickstart">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="#f8fafc" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <h2>01. 快速上手：两种运行方式与 3 步开战</h2>
+            <p>无需注册账号、无需安装客户端，联网或完全断网均可 10 秒进入课堂/亲子对决。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-red">
+            <h4>方式一：在线直接打开 <span class="tag tag-red">最省事</span></h4>
+            <p>用电脑、平板或教室触控电视浏览器打开 <a href="https://zhiren.17m.top/" target="_blank" rel="noopener noreferrer"><strong>https://zhiren.17m.top/</strong></a> 即可开玩，永远自动使用最新版本，且所有自定义题库均存在本地浏览器内、不上传云端。</p>
+          </div>
+          <div class="card card-gold">
+            <h4>方式二：下载离线解压即用包 <span class="tag tag-gold">教室断网首选</span></h4>
+            <p>前往国内高速下载中心 <a href="https://zhiren.17m.top/downloads/" target="_blank" rel="noopener noreferrer"><strong>zhiren.17m.top/downloads/</strong></a> 下载 <code>quiz-clash-offline-latest.zip</code>，解压后直接双击 <strong><code>智刃对决-直接双击打开.html</code></strong>（全资源单文件内联，0 外网请求，兼容老旧希沃大屏 Chrome 80+）。压缩包顶层另附 <code>使用指南.html</code>，可双击查看图文版完整手册；也可在游戏首页右上角点击「使用指南」随时打开。</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step-box">
+            <span class="step-num">STEP 1</span>
+            <strong>选择对战模式</strong>
+            <p>首页点击<strong>双人同屏 PK</strong>（师生/同学/亲子面对面）或<strong>单机街机对战</strong>（挑战 3 档拟人 AI）。</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 2</span>
+            <strong>选斗士、配题库与倍率</strong>
+            <p>左右两边可分别选不同年级/学科题库，并用 0.5x–2.0x 伤害倍率拉平实力差距，再按需调规则。</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 3</span>
+            <strong>答对连击 + 必杀决胜</strong>
+            <p>用键盘或触屏抢答：答对出招充能，满 4 格能量主动引爆必杀，赛后一键查看错题复盘。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>教室希沃触控大屏最佳实践：</strong>打开页面后按 <code>F11</code> 或点击首页右上角<strong>「大屏全屏 F11」</strong>进入全屏；若教室电脑配置较老，点击顶栏<strong>「标准画质」</strong>切为<strong>「流畅省电」</strong>即可大幅降低 GPU 负担，保证 60 FPS 丝滑触控。
+        </div>
+      </section>
+
+      <!-- Section 2: Home -->
+      <section class="section" id="home">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>02. 首页功能总览与顶栏控制</h2>
+            <p>首页融合 6 位角色动态展示舞台、顶部快捷控制栏与底部三大核心入口。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>区域 / 按钮</th>
+                <th>作用说明</th>
+                <th>实用小技巧</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>使用指南</strong>（顶栏 / 底栏）</td>
+                <td>随时打开本手册，8 大模块图文速查，在线版与 <code>file://</code> 离线版均可使用</td>
+                <td>按 <code>Esc</code>、点击遮罩或底栏「关闭指南」都能退出</td>
+              </tr>
+              <tr>
+                <td><strong>开源 &amp; 离线版</strong>（顶栏）</td>
+                <td>弹出授权与下载卡片，提供国内高速离线包、源代码包、GitHub 仓库与 AI 制题 Skill 直达链接</td>
+                <td>离线双击打开时会自动显示“当前正在本地离线模式运行”提示条</td>
+              </tr>
+              <tr>
+                <td><strong>标准画质 / 流畅省电</strong></td>
+                <td>一键切换渲染特效档位，设置自动保存在本地浏览器</td>
+                <td>低端平板或老旧教室大屏建议切为<strong>流畅省电</strong>，自动降帧耗与粒子特效</td>
+              </tr>
+              <tr>
+                <td><strong>音效开 / 音效关</strong></td>
+                <td>全局静音开关，同时控制背景音乐、打击音效、播报语音与英文朗读</td>
+                <td>因浏览器安全策略，首次点击页面任意按钮会自动解锁街机分层音效</td>
+              </tr>
+              <tr>
+                <td><strong>大屏全屏 F11</strong></td>
+                <td>一键进入 / 退出浏览器全屏模式</td>
+                <td>强烈建议在触控电视上开启，防止学生误点到浏览器地址栏</td>
+              </tr>
+              <tr>
+                <td><strong>6 位角色展示舞台</strong></td>
+                <td>鼠标悬停（电脑端）切换出招姿态；直接点击角色预览专属必杀姿态与必杀音效</td>
+                <td>触控屏已做防悬停粘连处理，点完自动回位</td>
+              </tr>
+              <tr>
+                <td><strong>底部三大入口</strong></td>
+                <td><strong>双人同屏 PK</strong>（PVP）、<strong>单机街机对战</strong>（PVE）、<strong>题库管理中心</strong></td>
+                <td>题库管理中心角标会实时显示当前可用题库套数与总题量</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 3: Lobby -->
+      <section class="section" id="lobby">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>03. 备战大厅：选角、跨级题库与赛制规则</h2>
+            <p>进入 PVP 或 PVE 备战大厅后，自动播放专属电音放克选角 BGM；左上角大号「返回首页」一键回退。</p>
+          </div>
+        </div>
+
+        <h3>6 位首发斗士图鉴（含 PVE AI 个性流派）</h3>
+        <div class="grid-3">
+          <div class="fighter-card" style="--fc:#A855F7;">
+            <div class="fighter-head"><span class="fighter-name">星语</span><span class="fighter-title">星界书官</span></div>
+            <div class="fighter-meta">必杀：<strong>星穹崩裂</strong> ｜ AI 流派：<strong>沉稳高命中</strong></div>
+            <p class="fighter-quote">“星轨归位——终局宣判！”</p>
+          </div>
+          <div class="fighter-card" style="--fc:#10B981;">
+            <div class="fighter-head"><span class="fighter-name">凌风</span><span class="fighter-title">翠影浪客</span></div>
+            <div class="fighter-meta">必杀：<strong>青冥绝影</strong> ｜ AI 流派：<strong>快攻连击</strong></div>
+            <p class="fighter-quote">“疾风无影——一刀断魂！”</p>
+          </div>
+          <div class="fighter-card" style="--fc:#EF4444;">
+            <div class="fighter-head"><span class="fighter-name">赤焰</span><span class="fighter-title">烈拳暴徒</span></div>
+            <div class="fighter-meta">必杀：<strong>赤焰升龙破</strong> ｜ AI 流派：<strong>必杀果断</strong></div>
+            <p class="fighter-quote">“燃起来吧——赤焰升龙破！”</p>
+          </div>
+          <div class="fighter-card" style="--fc:#38BDF8;">
+            <div class="fighter-head"><span class="fighter-name">雷盾</span><span class="fighter-title">铁壁机甲师</span></div>
+            <div class="fighter-meta">必杀：<strong>天穹电磁炮</strong> ｜ AI 流派：<strong>沉稳高命中</strong></div>
+            <p class="fighter-quote">“能量超载——天穹炮击！”</p>
+          </div>
+          <div class="fighter-card" style="--fc:#FACC15;">
+            <div class="fighter-head"><span class="fighter-name">零号机</span><span class="fighter-title">脉冲战机</span></div>
+            <div class="fighter-meta">必杀：<strong>零度超载</strong> ｜ AI 流派：<strong>必杀果断</strong></div>
+            <p class="fighter-quote">“执行终结协议——零度超载！”</p>
+          </div>
+          <div class="fighter-card" style="--fc:#EC4899;">
+            <div class="fighter-head"><span class="fighter-name">小闪电</span><span class="fighter-title">疾电少年</span></div>
+            <div class="fighter-meta">必杀：<strong>超能炫光连击</strong> ｜ AI 流派：<strong>快攻连击</strong></div>
+            <p class="fighter-quote">“超级充能——炫光全开！”</p>
+          </div>
+        </div>
+
+        <h3>跨级公平对决：左右独立题库 + 伤害倍率</h3>
+        <ul class="clean">
+          <li><strong>独立选库</strong>：左侧（P1）与右侧（P2 / AI）各自通过下拉框独立选择题库——例如哥哥做「初一核心英语词汇」，弟弟做「小学一年级口算」，或者两位同学各选不同薄弱单元同屏 PK。</li>
+          <li><strong>手动伤害平衡倍率</strong>：在各自卡片底部点击<strong>「1.0x 默认」</strong>恢复标准伤害，或点击<strong>「自定义」</strong>弹出滑杆气泡（范围 <strong>0.5x – 2.0x</strong>，步进 0.1x），调完点底部<strong>「完成」</strong>收起。比如家长/老师可把自己调成 <code>0.7x</code>、把小朋友调成 <code>1.3x</code>，每局都打得难分难解。</li>
+        </ul>
+
+        <h3>底部规则摘要条 &amp; 对局规则设置</h3>
+        <p>备战大厅底部常驻 6 项当前生效规则胶囊，点击右侧<strong>「修改规则」</strong>弹出规则设置弹窗（修改实时同步并自动保存）：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>规则项</th><th>可选档位</th><th>默认值</th><th>推荐场景</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>赛制模式</strong></td><td>BO1（一局胜负） / BO3（三局两胜）</td><td><strong>BO1</strong></td><td>课堂快节奏轮换用 BO1；亲子深度决战用 BO3</td></tr>
+              <tr><td><strong>初始血量</strong></td><td>600 / 800 / 1000 / 1500 HP</td><td><strong>1000 HP</strong></td><td>想 1 分钟速决选 600；想多刷几轮题选 1500</td></tr>
+              <tr><td><strong>单局时长</strong></td><td>60s / 90s / 120s / 不限时</td><td><strong>90s</strong></td><td>课堂计时赛选 60–90s；低年级练题选不限时</td></tr>
+              <tr><td><strong>单题限时</strong></td><td>关闭 / 15s / 20s</td><td><strong>关闭</strong></td><td>开启后超时自动判跳过并断连击，防止卡题拖延</td></tr>
+              <tr><td><strong>答错回血</strong></td><td>关闭(0) / +50 / +65 / +80 / +100 HP</td><td><strong>+65 HP</strong></td><td>一方答错时对手回血，强化“求稳不乱蒙”的策略</td></tr>
+              <tr><td><strong>AI 难度（仅 PVE）</strong></td><td>新手 / 进阶 / 宗师</td><td><strong>进阶</strong></td><td>随时在右侧 AI 卡片顶部 3 档胶囊一键切换</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: Battle -->
+      <section class="section" id="battle">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <h2>04. 对战机制、双端操作与赛后复盘</h2>
+            <p>所有题目随机洗牌发牌，答对出招、答错受罚、满能必杀，兼顾键盘极速连击与大屏多点触控。</p>
+          </div>
+        </div>
+
+        <h3>键盘与触控双操作对照</h3>
+        <div class="keymap-grid">
+          <div class="card card-red">
+            <h4>玩家 1（左侧 P1） <span class="tag tag-red">左手键区</span></h4>
+            <div class="key-row">
+              <span class="key-label">选择 A / B / C / D：</span>
+              <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
+            </div>
+            <div class="key-row">
+              <span class="key-label">引爆满能必杀：</span>
+              <kbd class="ult-key">W</kbd>
+              <span class="key-label">（备用 <kbd>Q</kbd>）</span>
+            </div>
+          </div>
+          <div class="card card-cyan">
+            <h4>玩家 2（右侧 P2 · PVP 模式） <span class="tag tag-cyan">右手键区</span></h4>
+            <div class="key-row">
+              <span class="key-label">选择 A / B / C / D：</span>
+              <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>
+            </div>
+            <div class="key-row">
+              <span class="key-label">引爆满能必杀：</span>
+              <kbd class="ult-key">I</kbd>
+              <span class="key-label">（备用 <kbd>U</kbd>）</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-tip">
+          <strong>触控大屏 / 平板操作：</strong>双方直接点击各自半屏的 4 个选项大按钮即可抢答，支持<strong>双人同时多点触控</strong>；必杀满能后直接点击舞台上方悬浮的发光必杀能量球即可引爆。按 <code>Esc</code> 或点击顶部中央<strong>「Ⅱ 暂停」</strong>可随时防偷看暂停、返回备战大厅或返回首页。
+        </div>
+
+        <h3>核心战斗规则与数值</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>普攻、连击与暴击</h4>
+            <ul class="clean">
+              <li>基础伤害 <strong>70 HP</strong>（按各自伤害倍率缩放）。</li>
+              <li>连续答对触发连击加成：<strong>100% → 110% → 125%</strong>。</li>
+              <li>每达成 <strong>3 连击</strong>触发暴击额外伤害 <strong>+45 HP</strong> 与专属顿帧震屏。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>护盾与破盾博弈</h4>
+            <ul class="clean">
+              <li>双方开局自带 <strong>1 层能量护盾</strong>，可抵挡下一次攻击的 <strong>70% 伤害</strong>（受击后护盾破碎）。</li>
+              <li>连续答对 <strong>4 题</strong>可自动重铸 1 层护盾。</li>
+              <li>实战策略：尽量先用普攻打碎对手护盾，再引爆必杀，避免大招被减伤 70%！</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>满能必杀与 5 秒防囤积</h4>
+            <ul class="clean">
+              <li>每次答对积攒 <strong>1 格能量</strong>，满 <strong>4 格</strong>解锁主动必杀（基础 <strong>190 HP</strong> 重击）。</li>
+              <li>人类玩家满能后有 <strong>5 秒释放窗口</strong>（最后 1.5 秒红光急闪），超时未放能量清零，鼓励果断出手。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>答错惩罚、英文朗读与局中调参</h4>
+            <ul class="clean">
+              <li>答错将立刻显示正确答案，进入递增<strong>硬直锁盘</strong>（1.5s → 2.0s → 上限 3.0s），且对手回复设定血量（默认 +65 HP）。</li>
+              <li>英语题支持点击<strong>「EN 朗读」</strong>按钮触发离线语音朗读。</li>
+              <li>顶部中央<strong>「调参」</strong>按钮可随时拉出抽屉微调音效分轨、动效节奏或直接重开。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>KO 结算与错题复盘</h3>
+        <p>血量归零或倒计时结束判定胜负（BO3 自动累计胜场圆点），播放 MVP 过场动画后进入复盘页：展示双方命中率、最高连击、必杀次数与完整<strong>错题清单</strong>（标注你误选的选项与正确答案），点击<strong>「复制错题」</strong>可一键粘贴到笔记或发给家长/老师巩固复习。</p>
+      </section>
+
+      <!-- Section 5: PVE AI -->
+      <section class="section" id="pve-ai">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="6" width="16" height="12" rx="3" stroke="#f8fafc" stroke-width="1.8"/>
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 3v3" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>05. PVE 拟人博弈 AI 深度详解（v1.13.0）</h2>
+            <p>AI 严格公平不偷看玩家实时按键，具备题目阅读感知、战局心态切换、破盾必杀战术与有界节奏响应。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>难度档位</th><th>目标定位</th><th>典型均速</th><th>基础命中</th><th>必杀策略与红球预警</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>新手（Rookie）</strong></td>
+                <td>友好陪练，适合低年级热身与陌生题库</td>
+                <td>约 4.5–6.5s</td>
+                <td>~68%</td>
+                <td>直接预警 1.4–2.2s（给足玩家开盾/反制时间），连对过多会自动轻微疲劳</td>
+              </tr>
+              <tr>
+                <td><strong>进阶（Challenger）</strong></td>
+                <td>默认推荐，根据你的速度温和弹性拉扯</td>
+                <td>约 2.6–4.2s</td>
+                <td>~80%</td>
+                <td>常规预警 0.75–1.3s；懂斩杀与残血泄大，手头快答完时会顺手等破盾（上限 1.8s）</td>
+              </tr>
+              <tr>
+                <td><strong>宗师（Master）</strong></td>
+                <td>高压竞技，面对键盘高手也能打得难解难分</td>
+                <td>约 1.8–2.8s</td>
+                <td>~89%</td>
+                <td><strong>会蓄力先破你的盾再交必杀</strong>（上限 3.2s），预警严格 ≥ 450ms，绝不无预警偷袭</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>读懂 AI 面板的 5 种实时心态</h3>
+        <div class="grid-3">
+          <div class="card"><h4>AI 读题思考中 <span class="tag tag-cyan">常规</span></h4><p>根据题干字数与难度以非线性三段曲线读题，偶发短题“一眼秒答”或难题停顿。</p></div>
+          <div class="card card-gold"><h4>AI 连击起势 <span class="tag tag-gold">2+ 连击</span></h4><p>进入手感热区，思考提速且命中更稳，此时需要你稳住别乱点送血。</p></div>
+          <div class="card card-red"><h4>AI 绝境反扑 <span class="tag tag-red">残血 / 读秒</span></h4><p>己方血量 ≤ 35%、大幅落后或终局 ≤ 15 秒时进入高度专注态反击。</p></div>
+          <div class="card card-emerald"><h4>AI 蓄力破盾 <span class="tag tag-emerald">战术等招</span></h4><p>满 4 格能量但你身上有盾时，AI 正在抢答破你的盾！趁它还没破盾抓紧抢血。</p></div>
+          <div class="card"><h4>AI 调整节奏 <span class="tag tag-cyan">受震</span></h4><p>刚从硬直恢复或刚吃满你的必杀后，下一题会有短暂心态波动与微减速。</p></div>
+          <div class="card"><h4>公平底线保障 <span class="tag tag-gold">红线</span></h4><p>任意难度单题思考绝不低于 <strong>1.35 秒</strong>，必杀危险红球预警绝不低于 <strong>0.45 秒</strong>。</p></div>
+        </div>
+      </section>
+
+      <!-- Section 6: Bank Manager -->
+      <section class="section" id="banks">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21V5.5z" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8 7h8M8 11h6" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>06. 题库管理中心全攻略（导入、编辑与备份迁移）</h2>
+            <p>内置 4 套 140 题演示题库，同时支持无限导入自有学科题库、分类整理与跨设备一键迁移。</p>
+          </div>
+        </div>
+
+        <p><strong>内置 4 套演示题库：</strong><code>初一核心英语词汇</code>（35 题）、<code>小学一年级口算</code>（35 题）、<code>古诗词与语文常识</code>（35 题）、<code>生活百科与趣味科学</code>（35 题）。大屏退出时，工作台<strong>左上角「← 返回」与右上角「关闭 ×」</strong>均可一键返回。</p>
+
+        <h3>导入自定义题库（支持 .csv / .xlsx / .json）</h3>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="csv">CSV 模板（最推荐）</button>
+          <button type="button" class="tab-btn" data-tab="xlsx">Excel (.xlsx) 模板</button>
+          <button type="button" class="tab-btn" data-tab="json">JSON 格式</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-csv">
+          <p>推荐使用 <strong>UTF-8（带 BOM）编码的 <code>.csv</code></strong>（Excel / WPS 双击零乱码），首行表头支持中文或英文列名，每套题库至少 <strong>4 道有效题</strong>：</p>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy="csv-sample">复制示例</button><span id="csv-sample">题目,选项A,选项B,选项C,选项D,答案,难度,标签,解析,朗读文本,音标
+"床前明月光，下一句是？","疑是地上霜","低头思故乡","举头望明月","处处闻啼鸟",A,easy,唐诗,"李白《静夜思》首联：床前明月光，疑是地上霜。",,
+"3/4 + 1/4 等于多少？","1","1/2","3/8","2",A,normal,分数,"同分母分数相加，分子相加分母不变，4/4 = 1。",,
+"apple 的中文意思是？","香蕉","苹果","橙子","葡萄",B,easy,词汇,"apple 意为苹果。",apple,"/ˈæp.əl/"</span></div>
+        </div>
+
+        <div class="tab-panel" id="tab-xlsx">
+          <p>直接上传标准 <code>.xlsx</code> 工作簿（系统读取第 1 张工作表），列结构与 CSV 完全一致。老旧浏览器（Chrome 80–102）已内置纯 JS 解压回退，同样可以顺畅解析 <code>.xlsx</code>！</p>
+          <div class="callout callout-warn">
+            <strong>Excel 防坑提醒：</strong>在 Excel 中手动输入 <code>3/4</code> 这类分数时，记得先将单元格设为<strong>「文本」格式</strong>或输入 <code>'3/4</code>，防止 Excel 自动把它改成“3月4日”。
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-json">
+          <p>支持题目对象数组或带题库名的 <code>{ "name": "题库名", "questions": [...] }</code> 结构：</p>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy="json-sample">复制示例</button><span id="json-sample">{
+  "name": "四年级科学随堂测",
+  "questions": [
+    {
+      "stem": "水的沸点在标准大气压下是多少摄氏度？",
+      "options": ["50℃", "80℃", "100℃", "120℃"],
+      "answer": "C",
+      "difficulty": "easy",
+      "tag": "物理常识",
+      "explanation": "标准大气压下纯水的沸点为 100℃。"
+    }
+  ]
+}</span></div>
+        </div>
+
+        <h3>导入后查重、日常管理与全量备份</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>智能导入校验与查重</h4>
+            <ul class="clean">
+              <li>上传后自动做<strong>两层查重</strong>（库内题干重复 + 与已有自定义库重复），逐行定位错行原因。</li>
+              <li>预览确认无误后点击「确认入库」，可一键直接设为 P1 / P2 当前对决题库。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>分类、编辑与单题屏蔽</h4>
+            <ul class="clean">
+              <li>左侧支持新建/重命名/删除一级分类（拖放或下拉归类），管理几十套学科题库井井有条。</li>
+              <li>右侧支持<strong>关键词检索、状态筛选、20/50 分页</strong>、单题手动新增与编辑（保存前展示前后 Diff 对比）。</li>
+              <li>为保留原题留档，自定义题库采用<strong>单题屏蔽</strong>而非删除（每套最少保持 4 道启用题）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>离线版 / 换电脑必看——「备份 / 迁移」防丢题库：</strong><br>
+          所有自定义题库均保存在本地浏览器 IndexedDB 中。若在教室公用电脑重装系统、清理浏览器缓存，或在 <code>file://</code> 离线模式下移动了 HTML 文件位置，浏览器可能会重置本地存储。<br>
+          <strong>强烈建议</strong>每次整理完新题库后，点击题库管理中心顶栏<strong>「备份 / 迁移」→「导出全部备份 (.json)」</strong>保存到 U 盘或网盘；换电脑后点<strong>「从备份恢复 / 迁移」</strong>即可选择「合并恢复」或「全量覆盖恢复」，1 秒找回全部分类、题库与屏蔽状态！
+        </div>
+      </section>
+
+      <!-- Section 7: AI Bank Builder Skill -->
+      <section class="section" id="ai-skill">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" stroke="#facc15" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>07. AI 一键出题指南（quiz-clash-bank-builder Skill）</h2>
+            <p>不需要手动敲表格！把课本笔记、Word、PDF、PPT 或单词表丢给你的 AI 助手，30 秒生成 100% 过检题库。</p>
+          </div>
+        </div>
+
+        <p>项目内置并开源了零依赖 Python 3 题库制作技能包 <code>quiz-clash-bank-builder</code>（兼容 WorkBuddy / Claude Code / Antigravity / Codex / OpenClaw / Trae 等 AI Agent）：</p>
+        <ul class="clean">
+          <li><strong>在线安装指南页</strong>：<a href="https://zhiren.17m.top/skills/" target="_blank" rel="noopener noreferrer">https://zhiren.17m.top/skills/</a></li>
+          <li><strong>开源技能源码目录</strong>：<a href="https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder" target="_blank" rel="noopener noreferrer">github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder</a></li>
+          <li><strong>默认输出</strong>：1 个 <strong>UTF-8 BOM <code>.csv</code></strong> 文件（简洁不混淆，Excel/WPS 双击无乱码；如明确需要含分数防变日期的 Excel，可加一句“输出 Excel 格式”按需导出 <code>.xlsx</code>）。</li>
+        </ul>
+
+        <h3>第 1 步：发给你的 AI 助手完成自动安装（一键复制）</h3>
+        <div class="code-box"><button type="button" class="copy-btn" data-copy="skill-prompt">复制提示词</button><span id="skill-prompt">请阅读 https://zhiren.17m.top/skills/INSTALL.md 的安装说明，帮我自动下载并安装《智刃对决》题库制作技能（quiz-clash-bank-builder），完成后跑一遍自检并告诉我怎么发资料给你出题。</span></div>
+
+        <h3>第 2 步：直接把资料发给 AI 出题</h3>
+        <p>安装完成后，只需把讲义、错题照片文字、课文或单词表贴给 AI，说一句：<em>“把这份初二物理力学笔记提炼成 30 道《智刃对决》题库，保存到桌面”</em>，AI 会自动校验选项格式与答案合法性，拖进游戏的「题库管理中心」就能立刻开战！</p>
+      </section>
+
+      <!-- Section 8: FAQ & License -->
+      <section class="section" id="faq">
+        <div class="sec-head">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#f8fafc" stroke-width="1.8"/>
+              <path d="M9.5 9.2a2.6 2.6 0 014.9 1.1c0 1.6-2.4 2.1-2.4 3.4M12 17h.01" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>08. 常见问题（FAQ）、官方入口与开源协议</h2>
+            <p>排查教室大屏高频问题，查看国内高速下载通道与 CC BY-NC-SA 4.0 版权边界。</p>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Q1：打开游戏后没有声音怎么办？</summary>
+          <p>现代浏览器禁止网页在未交互前自动播放音频。请先点击首页任意按钮（或点一次顶栏「音效」开关），系统会自动解锁街机分层音效；如仍无声，请检查电脑/触控电视本身是否静音，或在局中点击「调参」确认 BGM / 音效 / 配音勾选均已打开。</p>
+        </details>
+        <details>
+          <summary>Q2：学校希沃大屏不能连外网、浏览器版本也很旧，能正常玩和导入 Excel 题库吗？</summary>
+          <p>完全可以！请提前在有网电脑从 <a href="https://zhiren.17m.top/downloads/" target="_blank" rel="noopener noreferrer">zhiren.17m.top/downloads/</a> 下载离线解压包拷到 U 盘，解压后直接双击 <code>智刃对决-直接双击打开.html</code>。系统已针对 Chrome 80+ / Safari 14+ 做深度兼容，并内置纯 JS 解压引擎与 FileReader 降级，老旧浏览器同样支持 <code>.xlsx</code> / <code>.csv</code> / <code>.json</code> 导入。</p>
+        </details>
+        <details>
+          <summary>Q3：在教室公用电脑导入了很多自定义题库，下次上课会丢吗？</summary>
+          <p>如果教室电脑装有还原卡、清缓存，或者在 <code>file://</code> 下移动了离线 HTML 路径，本地数据可能被清空。请务必在「题库管理中心 → 备份 / 迁移」中导出 <code>.json</code> 全量备份随身留在 U 盘，上课导入备份文件 1 秒恢复全套题库。</p>
+        </details>
+        <details>
+          <summary>Q4：老师可以在学校课堂免费给学生用吗？可以拿去做商业产品吗？</summary>
+          <p><strong>课堂教学完全免费允许！</strong>本项目采用 <strong>CC BY-NC-SA 4.0</strong>（署名-非商业性使用-相同方式共享）协议：允许个人学习、家庭亲子、学校/机构教师在课堂中免费给学生使用以及非商业学术研究；二次修改或分发必须同样采用 CC BY-NC-SA 4.0 开源并完整保留作者 <code>lhong</code> 署名；<strong>严禁</strong>售卖、嵌入收费教育产品/SaaS/付费课程平台、商业外包二次开发或抹除版权信息，商业授权请单独联系作者 <code>lhong</code>。</p>
+        </details>
+
+        <h3>官方全部入口速查</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>入口名称</th><th>直达地址</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><strong>在线正式版</strong></td><td><a href="https://zhiren.17m.top/" target="_blank" rel="noopener noreferrer">https://zhiren.17m.top/</a></td><td>打开即玩，自动同步最新版</td></tr>
+              <tr><td><strong>国内高速下载中心</strong></td><td><a href="https://zhiren.17m.top/downloads/" target="_blank" rel="noopener noreferrer">https://zhiren.17m.top/downloads/</a></td><td>免翻墙高速下载离线解压包与源码包</td></tr>
+              <tr><td><strong>AI 制题技能站</strong></td><td><a href="https://zhiren.17m.top/skills/" target="_blank" rel="noopener noreferrer">https://zhiren.17m.top/skills/</a></td><td>AI Agent 自动安装指南与技能压缩包</td></tr>
+              <tr><td><strong>GitHub 开源仓库</strong></td><td><a href="https://github.com/kbtime/zhiren-quiz-clash" target="_blank" rel="noopener noreferrer">https://github.com/kbtime/zhiren-quiz-clash</a></td><td>公开源码、Releases 与 Issue 交流</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        Copyright &copy; 2026 lhong · 《智刃对决 · QUIZ CLASH》完整使用指南（v1.14.0） · Licensed under CC BY-NC-SA 4.0
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Interactive template format tabs
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        var panel = document.getElementById('tab-' + target);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // One-click copy for templates & AI install prompt
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy');
+        var el = document.getElementById(id);
+        if (!el) return;
+        var text = el.textContent || '';
+        var done = function () {
+          var prev = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        };
+        var legacyCopy = function () {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-9999px';
+          area.style.left = '-9999px';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          var ok = false;
+          try {
+            area.focus();
+            area.select();
+            area.setSelectionRange(0, text.length);
+            ok = document.execCommand('copy');
+          } catch (e) {}
+          document.body.removeChild(area);
+          if (ok) done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            navigator.clipboard.writeText(text).then(done, legacyCopy);
+          } catch (e) {
+            legacyCopy();
+          }
+        } else {
+          legacyCopy();
+        }
+      });
+    });
+
+    // Active TOC highlight on scroll
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    var onScroll = function () {
+      var pos = window.scrollY + 120;
+      var activeId = sections[0] ? sections[0].id : '';
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= pos) activeId = sections[i].id;
+      }
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
+</body>
+</html>

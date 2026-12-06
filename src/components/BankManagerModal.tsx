@@ -1,6 +1,7 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import { useEffect, useRef, useState } from 'react'
+import { SKILL_INSTALL_DOC_URL, SKILL_INSTALL_PROMPT, SKILL_PAGE_URL, SKILL_ZIP_URL } from '../config/skillInfo'
 import { BUILTIN_BANKS } from '../data/builtinBanks'
 import { speechText } from '../engine/audioEngine'
 import type { BankSnapshot, BattleMode, Choice, Difficulty, Question, Side } from '../engine/battleTypes'
@@ -65,11 +66,7 @@ const DIFFICULTY_LABELS: Readonly<Record<Difficulty, string>> = {
   hard: '困难',
 }
 
-export const SKILL_INSTALL_DOC_URL = 'https://zhiren.17m.top/skills/INSTALL.md'
-export const SKILL_ZIP_URL = 'https://zhiren.17m.top/skills/quiz-clash-bank-builder.zip'
-export const SKILL_PAGE_URL = 'https://zhiren.17m.top/skills/'
-export const SKILL_INSTALL_PROMPT =
-  '请阅读 https://zhiren.17m.top/skills/INSTALL.md 的安装说明，帮我自动下载并安装《智刃对决》题库制作技能（quiz-clash-bank-builder），完成后跑一遍自检并告诉我怎么发资料给你出题。'
+export { SKILL_INSTALL_DOC_URL, SKILL_INSTALL_PROMPT, SKILL_PAGE_URL, SKILL_ZIP_URL }
 
 interface QuestionEditDraft {
   readonly stem: string

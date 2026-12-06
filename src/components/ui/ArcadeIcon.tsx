@@ -10,7 +10,7 @@ export const ARCADE_ICON_NAMES = [
   'trophy',
   'draw-clash',
   'perfect-crown',
-  // 27 Functional & Status Icons (viewBox 0 0 24 24)
+  // 28 Functional & Status Icons (viewBox 0 0 24 24)
   'arrow-left',
   'volume-on',
   'volume-off',
@@ -38,6 +38,7 @@ export const ARCADE_ICON_NAMES = [
   'close',
   'code-repo',
   'external-link',
+  'book-open',
 ] as const
 
 export type ArcadeIconName = (typeof ARCADE_ICON_NAMES)[number]
@@ -382,6 +383,17 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
       { d: 'M19.5 4.5l-8 8', stroke: '#38BDF8', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M18 13.5l0 6-12.5 0 0-12.5 6 0', stroke: '#CBD5E1', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M15.5 8.5l4 0 0 4-4 0z', fill: '#FACC1533', stroke: '#FACC15', strokeWidth: 1.4, strokeLinecap: 'square' },
+    ],
+  },
+  'book-open': {
+    viewBox: '0 0 24 24',
+    defaultSize: 16,
+    paths: [
+      { d: 'M3 5.5l8-3 0 15.5-8 3z', fill: '#EF44442B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M21 5.5l-8-3 0 15.5 8 3z', fill: '#FACC152B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 2.5l0 15.5', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M5.6 8.6l3.3-1.2M5.6 12.4l3.3-1.2M5.6 16.2l3.3-1.2', stroke: '#FACC15', strokeWidth: 1.5, strokeLinecap: 'square' },
+      { d: 'M15.1 7.4l3.3 1.2M15.1 11.2l3.3 1.2M15.1 15l3.3 1.2', stroke: '#F8FAFC', strokeWidth: 1.5, strokeLinecap: 'square' },
     ],
   },
 }

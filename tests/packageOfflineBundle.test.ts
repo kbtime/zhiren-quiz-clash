@@ -10,6 +10,7 @@ const ROOT = resolve(__dirname, '..')
 const SCRIPT = join(ROOT, 'scripts', 'package-offline-bundle.py')
 const VERSION = (JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8')) as { version: string }).version
 const HTML_MEMBER = `quiz-clash-offline-v${VERSION}/智刃对决-直接双击打开.html`
+const GUIDE_MEMBER = `quiz-clash-offline-v${VERSION}/使用指南.html`
 
 let tempDir = ''
 
@@ -20,6 +21,16 @@ beforeAll(() => {
 afterAll(() => {
   if (tempDir) rmSync(tempDir, { recursive: true, force: true })
 })
+
+function listZipMembers(zipPath: string): string[] {
+  const result = spawnSync(
+    'python3',
+    ['-c', 'import sys, zipfile; sys.stdout.write("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))', zipPath],
+    { encoding: 'utf-8' },
+  )
+  expect(result.status, result.stderr).toBe(0)
+  return result.stdout.split('\n').filter(Boolean)
+}
 
 function readZipMember(zipPath: string, member: string): string {
   const result = spawnSync(
@@ -50,6 +61,15 @@ describe('package-offline-bundle.py --dist passthrough', () => {
 
     const zipPath = join(outDir, `quiz-clash-offline-v${VERSION}.zip`)
     expect(readZipMember(zipPath, HTML_MEMBER)).toContain(sentinel)
+
+    // The approved standalone guide ships at the top level of the offline zip.
+    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('v1.14.0')
+    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('CC BY-NC-SA 4.0')
+    const members = listZipMembers(zipPath)
+    expect(members).toContain(GUIDE_MEMBER)
+    expect(members).toContain(`quiz-clash-offline-v${VERSION}/使用说明.txt`)
+    expect(members.some((name) => name.includes('/._') || name.startsWith('._'))).toBe(false)
+    expect(members.some((name) => name.endsWith('.DS_Store'))).toBe(false)
   })
 
 })
