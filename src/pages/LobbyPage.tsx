@@ -353,7 +353,8 @@ export function LobbyPage({
 
       <header className="page-topbar lobby-topbar">
         <button type="button" className="top-action-btn lobby-back-btn" onClick={onBackHome}>
-          ← 返回首页
+          <ArcadeIcon name="arrow-left" size={17} />
+          <span>返回首页</span>
         </button>
 
         <div className="lobby-title-group">
@@ -757,7 +758,7 @@ export function LobbyPage({
                             popoverTriggerRefs.current[side]?.focus?.()
                           }}
                         >
-                          <ArcadeIcon name="close" size={14} />
+                          <ArcadeIcon name="close" size={16} />
                         </button>
                       </div>
 
@@ -827,6 +828,18 @@ export function LobbyPage({
                           })}
                         </div>
                       </div>
+
+                      <button
+                        type="button"
+                        className="lobby-pop-done-btn"
+                        onClick={() => {
+                          setOpenPopoverSide(null)
+                          popoverTriggerRefs.current[side]?.focus?.()
+                        }}
+                      >
+                        <ArcadeIcon name="check" size={15} />
+                        <span>完成</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -939,11 +952,12 @@ export function LobbyPage({
               </div>
               <button
                 type="button"
-                className="lobby-rules-close-btn"
+                className="lobby-rules-close-btn modal-close-pill"
                 aria-label="关闭规则设置"
                 onClick={() => setRulesOpen(false)}
               >
                 <ArcadeIcon name="close" size={16} />
+                <span>关闭</span>
               </button>
             </header>
 
@@ -1097,7 +1111,7 @@ export function LobbyPage({
                   onClick={() => setRulesOpen(false)}
                 >
                   <ArcadeIcon name="check" size={15} />
-                  <span>完成并应用规则</span>
+                  <span>完成设置</span>
                 </button>
               </div>
             </footer>

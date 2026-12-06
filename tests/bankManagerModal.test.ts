@@ -1264,7 +1264,8 @@ describe('BankManagerModal v1.6.1: all 8 bank polish, dedup, pagination, add/dis
     expect(findAll(root, (n) => n.className.split(/\s+/).includes('backup-replace-confirm'))).toHaveLength(1)
 
     // Going back then clicking "合并导入（推荐）" invokes onRestoreBackup(..., 'merge')
-    dispatchClick(findOne(root, (n) => n.tagName === 'button' && extractText(n.element) === '返回', '返回 btn'))
+    const previewCardBack = findOne(root, (n) => n.className.split(/\s+/).includes('backup-preview-card'), 'backup preview card (return)')
+    dispatchClick(findOne(previewCardBack, (n) => n.tagName === 'button' && extractText(n.element) === '返回', '返回 btn'))
     root = render()
     dispatchClick(findOne(root, (n) => n.className.split(/\s+/).includes('backup-merge-btn'), 'merge btn'))
     await vi.waitFor(() => {

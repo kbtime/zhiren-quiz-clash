@@ -1086,7 +1086,7 @@ export function BankManagerModal({
             }}
           />
           <button type="button" onClick={() => void handleConfirmRename(bank.id)}>保存</button>
-          <button type="button" onClick={() => setRenamingId(null)}>取消</button>
+          <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setRenamingId(null)}>取消</button>
         </div>
       ) : (
         <>
@@ -1148,7 +1148,7 @@ export function BankManagerModal({
             <div className="bank-delete-confirm" onClick={(e) => e.stopPropagation()}>
               <span>确认删除？若正被选中将自动回退内置库</span>
               <div>
-                <button type="button" onClick={() => setConfirmDeleteId(null)}>取消</button>
+                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteId(null)}>取消</button>
                 <button type="button" className="danger-btn" onClick={() => void handleConfirmDelete(bank.id)}>删除</button>
               </div>
             </div>
@@ -1185,6 +1185,15 @@ export function BankManagerModal({
         }}
       />
       <header className="bank-modal-head">
+        <button
+          type="button"
+          className="bank-back-btn"
+          onClick={onClose}
+          aria-label="返回上一页"
+        >
+          <ArcadeIcon name="arrow-left" size={18} />
+          <span>返回</span>
+        </button>
         <div className="bank-head-title">
           <span className="bank-head-icon" aria-hidden="true"><ArcadeIcon name="bank-books" size={26} /></span>
           <div>
@@ -1208,8 +1217,14 @@ export function BankManagerModal({
             <ArcadeIcon name="download" size={14} />
             <span>备份 / 迁移</span>
           </button>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="关闭题库管理中心">
+          <button
+            type="button"
+            className="modal-close-btn modal-close-pill"
+            onClick={onClose}
+            aria-label="关闭题库管理中心"
+          >
             <ArcadeIcon name="close" size={16} />
+            <span>关闭</span>
           </button>
         </div>
       </header>
@@ -1232,14 +1247,15 @@ export function BankManagerModal({
               </div>
               <button
                 type="button"
-                className="backup-panel-close"
+                className="backup-panel-close modal-close-pill"
                 aria-label="收起备份面板"
                 onClick={() => {
                   setBackupPanelOpen(false)
                   setBackupConfirmReplace(false)
                 }}
               >
-                <ArcadeIcon name="close" size={14} />
+                <ArcadeIcon name="close" size={15} />
+                <span>收起</span>
               </button>
             </div>
 
@@ -1295,7 +1311,7 @@ export function BankManagerModal({
                     <div className="backup-preview-btns">
                       <button
                         type="button"
-                        className="secondary-button"
+                        className="secondary-button bank-cancel-btn"
                         disabled={restoringBackup}
                         onClick={() => setBackupConfirmReplace(false)}
                       >返回</button>
@@ -1326,7 +1342,7 @@ export function BankManagerModal({
                     >全量覆盖恢复</button>
                     <button
                       type="button"
-                      className="secondary-button backup-cancel-btn"
+                      className="secondary-button backup-cancel-btn bank-cancel-btn"
                       disabled={restoringBackup}
                       onClick={() => {
                         setPendingBackup(null)
@@ -1338,6 +1354,18 @@ export function BankManagerModal({
                 )}
               </div>
             )}
+            <div className="backup-panel-foot">
+              <button
+                type="button"
+                className="bank-cancel-btn backup-panel-foot-close"
+                onClick={() => {
+                  setBackupPanelOpen(false)
+                  setBackupConfirmReplace(false)
+                }}
+              >
+                收起面板
+              </button>
+            </div>
           </section>
         </div>
       )}
@@ -1448,7 +1476,7 @@ export function BankManagerModal({
                   }}
                 />
                 <button type="button" className="cat-save-btn" onClick={() => void handleCreateCategory()}>创建</button>
-                <button type="button" onClick={() => { setCreatingCategory(false); setCategoryError(null) }}>取消</button>
+                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setCreatingCategory(false); setCategoryError(null) }}>取消</button>
               </div>
               <div className="cat-chip-row" role="group" aria-label="快捷学科分类建议">
                 {CATEGORY_SUGGESTIONS.map((chip) => (
@@ -1504,7 +1532,7 @@ export function BankManagerModal({
                             }}
                           />
                           <button type="button" onClick={() => void handleConfirmRenameCategory(cat)}>保存</button>
-                          <button type="button" onClick={() => { setRenamingCategory(null); setRenameCategoryError(null) }}>取消</button>
+                          <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setRenamingCategory(null); setRenameCategoryError(null) }}>取消</button>
                         </div>
                         {renameCategoryError && <p className="cat-inline-error" role="alert">{renameCategoryError}</p>}
                       </div>
@@ -1553,7 +1581,7 @@ export function BankManagerModal({
                       <div className="bank-delete-confirm cat-delete-confirm">
                         <span>确认删除分类「{cat}」？下属 {banksInCat.length} 套题库不会被删除，将自动移至{UNCATEGORIZED_LABEL}</span>
                         <div>
-                          <button type="button" onClick={() => setConfirmDeleteCategory(null)}>取消</button>
+                          <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteCategory(null)}>取消</button>
                           <button type="button" className="danger-btn" onClick={() => void handleConfirmDeleteCategory(cat)}>确认删除分类</button>
                         </div>
                       </div>
@@ -1600,7 +1628,7 @@ export function BankManagerModal({
                             }}
                           />
                           <button type="button" onClick={() => void handleConfirmRenameUncategorized()}>保存</button>
-                          <button type="button" onClick={() => { setRenamingUncategorized(false); setRenameUncatError(null) }}>取消</button>
+                          <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setRenamingUncategorized(false); setRenameUncatError(null) }}>取消</button>
                         </div>
                         {renameUncatError && <p className="cat-inline-error" role="alert">{renameUncatError}</p>}
                       </div>
@@ -1811,7 +1839,7 @@ export function BankManagerModal({
                   </div>
                   <button
                     type="button"
-                    className="secondary-button import-cancel-btn"
+                    className="secondary-button import-cancel-btn bank-cancel-btn"
                     onClick={handleCancelImport}
                   >取消 / 清空</button>
                 </div>
@@ -1951,7 +1979,7 @@ export function BankManagerModal({
                     />
                     <button
                       type="button"
-                      className="secondary-button import-cancel-btn"
+                      className="secondary-button import-cancel-btn bank-cancel-btn"
                       onClick={handleCancelImport}
                     >取消</button>
                     <button
@@ -2154,7 +2182,7 @@ export function BankManagerModal({
                       <ArcadeBadge variant="emerald">追加到当前题库</ArcadeBadge>
                       <button
                         type="button"
-                        className="q-edit-cancel-top"
+                        className="q-edit-cancel-top bank-cancel-btn bank-cancel-btn--compact"
                         onClick={closeAddQuestionForm}
                       >取消</button>
                     </div>
@@ -2311,7 +2339,7 @@ export function BankManagerModal({
                         <div className="q-edit-actions">
                           <button
                             type="button"
-                            className="secondary-button"
+                            className="secondary-button bank-cancel-btn"
                             disabled={savingNewQuestion}
                             onClick={closeAddQuestionForm}
                           >取消</button>
@@ -2376,7 +2404,7 @@ export function BankManagerModal({
                         {editStep === 'form' && (
                           <button
                             type="button"
-                            className="q-edit-cancel-top"
+                            className="q-edit-cancel-top bank-cancel-btn bank-cancel-btn--compact"
                             onClick={() => {
                               if (hasChanges) setEditStep('discard')
                               else closeQuestionEditor()
@@ -2404,7 +2432,7 @@ export function BankManagerModal({
                           <div className="q-diff-actions">
                             <button
                               type="button"
-                              className="secondary-button"
+                              className="secondary-button bank-cancel-btn"
                               disabled={savingQuestion}
                               onClick={() => setEditStep('form')}
                             >返回继续改</button>
@@ -2573,7 +2601,7 @@ export function BankManagerModal({
                             <div className="q-discard-confirm" role="alert">
                               <span>当前有未保存的修改，确定放弃编辑吗？</span>
                               <div className="q-discard-actions">
-                                <button type="button" onClick={() => setEditStep('form')}>继续编辑</button>
+                                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>继续编辑</button>
                                 <button type="button" className="danger-btn" onClick={closeQuestionEditor}>放弃修改</button>
                               </div>
                             </div>
@@ -2590,7 +2618,7 @@ export function BankManagerModal({
                             <div className="q-edit-actions">
                               <button
                                 type="button"
-                                className="secondary-button"
+                                className="secondary-button bank-cancel-btn"
                                 onClick={() => {
                                   if (hasChanges) setEditStep('discard')
                                   else closeQuestionEditor()

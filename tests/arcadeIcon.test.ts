@@ -16,6 +16,7 @@ const HERO_ICONS: readonly ArcadeIconName[] = [
 ]
 
 const UI_ICONS: readonly ArcadeIconName[] = [
+  'arrow-left',
   'volume-on',
   'volume-off',
   'fullscreen',
@@ -62,13 +63,13 @@ function collectSourceFiles(dir: string): string[] {
 }
 
 describe('ArcadeIcon custom SVG icon kit', () => {
-  test('exports all 32 unique icon names (6 hero + 26 UI)', () => {
-    expect(ARCADE_ICON_NAMES).toHaveLength(32)
-    expect(new Set(ARCADE_ICON_NAMES).size).toBe(32)
+  test('exports all 33 unique icon names (6 hero + 27 UI)', () => {
+    expect(ARCADE_ICON_NAMES).toHaveLength(33)
+    expect(new Set(ARCADE_ICON_NAMES).size).toBe(33)
     expect([...HERO_ICONS, ...UI_ICONS]).toEqual([...ARCADE_ICON_NAMES])
   })
 
-  test('renders non-empty pure vector <svg> with proper viewBox and aria-hidden for all 32 icons', () => {
+  test('renders non-empty pure vector <svg> with proper viewBox and aria-hidden for all 33 icons', () => {
     const heroSet = new Set<ArcadeIconName>(HERO_ICONS)
     for (const name of ARCADE_ICON_NAMES) {
       const html = renderToStaticMarkup(createElement(ArcadeIcon, { name, size: 20 }))

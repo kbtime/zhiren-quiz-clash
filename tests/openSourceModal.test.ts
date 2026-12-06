@@ -9,6 +9,7 @@ import {
   APP_AUTHOR,
   APP_LICENSE,
   APP_LICENSE_LABEL,
+  OSS_DOWNLOAD_CENTER_URL,
   OSS_OFFLINE_DOWNLOAD_URL,
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
@@ -28,8 +29,9 @@ describe('OSS / offline entry (v1.11.0)', () => {
     expect(APP_LICENSE).toBe('CC-BY-NC-SA-4.0')
     expect(APP_LICENSE_LABEL).toBe('CC BY-NC-SA 4.0')
     expect(OSS_REPO_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash')
-    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/releases/latest')
-    expect(OSS_SOURCE_ZIP_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/archive/refs/heads/main.zip')
+    expect(OSS_DOWNLOAD_CENTER_URL).toBe('https://zhiren.17m.top/downloads/')
+    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip')
+    expect(OSS_SOURCE_ZIP_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip')
     expect(OSS_SKILL_DIR_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder')
   })
 
@@ -76,12 +78,15 @@ describe('OSS / offline entry (v1.11.0)', () => {
     for (const url of [OSS_REPO_URL, OSS_OFFLINE_DOWNLOAD_URL, OSS_SOURCE_ZIP_URL, OSS_SKILL_DIR_URL]) {
       expect(html).toContain(`href="${url}"`)
     }
-    const anchors = html.match(/<a [^>]*href="https:\/\/github\.com\/kbtime\/zhiren-quiz-clash[^"]*"[^>]*>/g) ?? []
-    expect(anchors).toHaveLength(4)
-    for (const anchor of anchors) {
+    const githubAnchors = html.match(/<a [^>]*href="https:\/\/github\.com\/kbtime\/zhiren-quiz-clash[^"]*"[^>]*>/g) ?? []
+    expect(githubAnchors).toHaveLength(2)
+    const domesticAnchors = html.match(/<a [^>]*href="https:\/\/zhiren\.17m\.top\/downloads\/[^"]*"[^>]*>/g) ?? []
+    expect(domesticAnchors).toHaveLength(2)
+    for (const anchor of [...githubAnchors, ...domesticAnchors]) {
       expect(anchor).toContain('target="_blank"')
       expect(anchor).toContain('rel="noopener noreferrer"')
     }
+    expect((html.match(/国内高速直链，免翻墙下载/g) ?? [])).toHaveLength(2)
     expect(html).toContain('解压双击 HTML，老电脑 / 触控电视断网即玩')
     expect(html).toContain('直接打包主分支源码')
   })
@@ -96,6 +101,16 @@ describe('OSS / offline entry (v1.11.0)', () => {
     } finally {
       ;(globalThis as { window?: unknown }).window = originalWindow
     }
+  })
+
+  test('v1.12.0 renders a labelled header close pill and a footer close button', () => {
+    const html = renderModal()
+    expect(html).toContain('class="oss-modal-close modal-close-pill"')
+    expect(html).toContain('aria-label="关闭开源与离线版弹窗"')
+    expect(html).toContain('class="oss-modal-foot-close"')
+    expect(html).toMatch(/oss-modal-close modal-close-pill[\s\S]*?<span>关闭<\/span>/)
+    expect(html).toMatch(/oss-modal-foot-close[\s\S]*?<span>关闭<\/span>/)
+    expect((html.match(/<span>关闭<\/span>/g) ?? []).length).toBeGreaterThanOrEqual(2)
   })
 
   test('closed modal renders nothing', () => {

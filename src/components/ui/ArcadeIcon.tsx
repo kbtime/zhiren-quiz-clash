@@ -10,7 +10,8 @@ export const ARCADE_ICON_NAMES = [
   'trophy',
   'draw-clash',
   'perfect-crown',
-  // 24 Functional & Status Icons (viewBox 0 0 24 24)
+  // 27 Functional & Status Icons (viewBox 0 0 24 24)
+  'arrow-left',
   'volume-on',
   'volume-off',
   'fullscreen',
@@ -132,7 +133,15 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     ],
   },
 
-  // ===== 24 Functional & Status Icons (24x24) =====
+  // ===== 27 Functional & Status Icons (24x24) =====
+  'arrow-left': {
+    viewBox: '0 0 24 24',
+    defaultSize: 16,
+    paths: [
+      { d: 'M20 12l-13.5 0', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M10.5 5.5l-6.5 6.5 6.5 6.5', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+    ],
+  },
   'volume-on': {
     viewBox: '0 0 24 24',
     defaultSize: 16,

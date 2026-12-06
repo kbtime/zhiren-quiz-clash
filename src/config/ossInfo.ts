@@ -12,8 +12,9 @@ export const APP_AUTHOR = 'lhong'
 export const APP_LICENSE = 'CC-BY-NC-SA-4.0'
 export const APP_LICENSE_LABEL = 'CC BY-NC-SA 4.0'
 export const OSS_REPO_URL = 'https://github.com/kbtime/zhiren-quiz-clash'
-export const OSS_OFFLINE_DOWNLOAD_URL = 'https://github.com/kbtime/zhiren-quiz-clash/releases/latest'
-export const OSS_SOURCE_ZIP_URL = 'https://github.com/kbtime/zhiren-quiz-clash/archive/refs/heads/main.zip'
+export const OSS_DOWNLOAD_CENTER_URL = 'https://zhiren.17m.top/downloads/'
+export const OSS_OFFLINE_DOWNLOAD_URL = 'https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip'
+export const OSS_SOURCE_ZIP_URL = 'https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip'
 export const OSS_SKILL_DIR_URL = 'https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder'
 
 export interface QuizClashMeta {

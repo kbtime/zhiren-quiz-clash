@@ -113,7 +113,13 @@ def usage_guide(version: str) -> str:
   https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder
 · 在线体验与最新版本：
   https://zhiren.17m.top/
-· 离线解压包与源码打包下载：
+· 国内高速下载中心（免翻墙，首选）：
+  https://zhiren.17m.top/downloads/
+· 离线解压包国内直链：
+  https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip
+· 源码打包国内直链：
+  https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip
+· 海外 / 开源镜像（GitHub Releases）：
   https://github.com/kbtime/zhiren-quiz-clash/releases/latest
 
 ================================================================================

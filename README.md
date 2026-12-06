@@ -7,13 +7,16 @@
 专为教室触控大屏、家庭亲子与老旧电脑设计。
 
 - 在线体验：<https://zhiren.17m.top/>
+- 国内高速下载中心：<https://zhiren.17m.top/downloads/>
 - 开源仓库：<https://github.com/kbtime/zhiren-quiz-clash>
-- 离线解压即用包：<https://github.com/kbtime/zhiren-quiz-clash/releases/latest>
+- 离线解压即用包（国内直链）：<https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip>
+- 源码打包（国内直链）：<https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip>
+- 海外 / 开源镜像：<https://github.com/kbtime/zhiren-quiz-clash/releases/latest>
 - 作者：lhong · 协议：CC BY-NC-SA 4.0（非商业 · 相同方式共享）
 
 ---
 
-## 特性一览（v1.11.0）
+## 特性一览（v1.12.0）
 
 - **6 位潮流斗士**：星语、凌风、赤焰、雷盾、零号机、小闪电，全员 4 姿态专属精灵与差异化必杀 VFX。
 - **零依赖 Canvas 2D 舞台**：无 PixiJS / 无 WebGL 依赖，进战仅按需加载当前 2 位斗士贴图，低端设备也能稳定 60 FPS。
@@ -23,12 +26,13 @@
 - **零依赖题库解析**：内置 `microXlsx` 手写 OOXML 解析器，支持 `.xlsx` / `.csv` / `.json` 导入、查重、校验与模板下载。
 - **老旧浏览器深度兼容**：针对 Chrome 80+ / Safari 14+ 做了完整降级——纯 JS RFC1951 raw-inflate 回退、`FileReader` 文件读取回退、`decodeAudioData` 回调 / Promise 双形态兼容、CSS `vh` / 传统定位 / 静态色彩回退。
 - **离线解压发行包**：`npm run package:offline` 生成单文件离线 HTML + 使用说明 + 示例题库 + 协议的 zip，双击即玩、`file://` 零外部请求。
+- **大屏触控导航 / 退出显性化**：全站统一 44px 返回胶囊（`arrow-left` 几何 SVG 图标）、带中文「关闭」文字的红色提示关闭胶囊与 38px 高对比「取消 / 返回」次按钮；题库管理中心、开源弹窗、规则弹窗、伤害倍率气泡、调参抽屉均同时提供右上角与底部双退出入口，2 米外触控大屏一眼可辨、一点即退。
 
 ---
 
 ## 离线解压即用（电脑 / 希沃触控电视）
 
-1. 打开 [Releases](https://github.com/kbtime/zhiren-quiz-clash/releases/latest)，下载 `quiz-clash-offline-v*.zip`。
+1. 打开国内高速下载中心 <https://zhiren.17m.top/downloads/>，或直接下载 `quiz-clash-offline-latest.zip`（国内直链，免翻墙）；海外 / 开源镜像可访问 [GitHub Releases](https://github.com/kbtime/zhiren-quiz-clash/releases/latest) 下载 `quiz-clash-offline-v*.zip`。
 2. 解压到任意本地文件夹。
 3. 双击「智刃对决-直接双击打开.html」，无需联网、无需安装任何运行时。
 4. 教室希沃等触控大屏建议按 `F11` 进入全屏；支持双人同屏多点触控。

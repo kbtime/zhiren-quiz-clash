@@ -18,7 +18,7 @@ export function TuningDrawer({ state, runtime, round, setRound, restart, sound, 
 }) {
   return <aside className="tuning-drawer" id="tuning-drawer" aria-label="Tuning 手感调参">
     <ArcadePanel className="tuning-panel">
-      <div className="tuning-title"><h2>TUNING <span>手感调参</span></h2><button type="button" onClick={close} aria-label="关闭 Tuning"><ArcadeIcon name="close" size={16} /></button></div>
+      <div className="tuning-title"><h2>TUNING <span>手感调参</span></h2><button type="button" className="modal-close-pill tuning-close-pill" onClick={close} aria-label="关闭调参"><ArcadeIcon name="close" size={16} /><span>关闭</span></button></div>
       <div className="tuning-content">
         {SIDES.map((side) => {
           const fighter = state.config.fighters[side]
@@ -53,7 +53,10 @@ export function TuningDrawer({ state, runtime, round, setRound, restart, sound, 
       <footer className="tuning-footer">
         <label>下一局时长 <input type="number" min="5" max="180" step="1" value={round || ''}
           onChange={(event) => setRound(event.currentTarget.valueAsNumber || 0)} /> 秒</label>
-        <button type="button" className="primary-button" onClick={restart}>重新开局</button>
+        <div className="tuning-footer-actions">
+          <button type="button" className="secondary-button tuning-done-btn" onClick={close}>完成并关闭</button>
+          <button type="button" className="primary-button" onClick={restart}>重新开局</button>
+        </div>
       </footer>
     </ArcadePanel>
   </aside>

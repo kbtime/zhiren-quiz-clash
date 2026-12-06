@@ -66,14 +66,14 @@ const DOWNLOAD_LINKS: ReadonlyArray<Readonly<{
     href: OSS_OFFLINE_DOWNLOAD_URL,
     icon: 'download',
     title: '下载离线解压即用包（ZIP）',
-    desc: '解压双击 HTML，老电脑 / 触控电视断网即玩',
+    desc: '国内高速直链，免翻墙下载 · 解压双击 HTML，老电脑 / 触控电视断网即玩',
   },
   {
     id: 'source',
     href: OSS_SOURCE_ZIP_URL,
     icon: 'download',
     title: '下载本地源代码打包（ZIP）',
-    desc: '直接打包主分支源码',
+    desc: '国内高速直链，免翻墙下载 · 直接打包主分支源码',
   },
   {
     id: 'skill',
@@ -119,12 +119,13 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
           </div>
           <button
             type="button"
-            className="oss-modal-close"
+            className="oss-modal-close modal-close-pill"
             aria-label="关闭开源与离线版弹窗"
             onClick={onClose}
             autoFocus
           >
             <ArcadeIcon name="close" size={16} />
+            <span>关闭</span>
           </button>
         </header>
 
@@ -174,6 +175,10 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
 
         <footer className="oss-modal-foot">
           <span>&copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · 保留所有署名与协议声明</span>
+          <button type="button" className="oss-modal-foot-close" onClick={onClose}>
+            <ArcadeIcon name="close" size={15} />
+            <span>关闭</span>
+          </button>
         </footer>
       </section>
     </div>

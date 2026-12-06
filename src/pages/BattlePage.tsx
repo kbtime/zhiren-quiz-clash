@@ -410,14 +410,14 @@ export function BattlePage({
       />
       <div className="timer-hub">
         <div className="utility">
-          <button type="button" disabled={phase.kind !== 'FIGHTING' && !paused}
+          <button type="button" className="utility-pause-btn" disabled={phase.kind !== 'FIGHTING' && !paused}
             onClick={() => { setDrawer(false); setConfirmExit(null); runtime.togglePause() }} title="Esc 暂停">Ⅱ 暂停</button>
           <button type="button" onClick={onToggleMute} aria-pressed={muted} aria-label={muted ? '解除静音' : '静音'}>
             <ArcadeIcon name={muted ? 'volume-off' : 'volume-on'} size="1.15em" />
             <span>{muted ? '静音' : '音效'}</span>
           </button>
-          <button type="button" onClick={() => setDrawer(!drawer)} disabled={finished || roundOver} aria-expanded={drawer}
-            aria-controls={drawer ? 'tuning-drawer' : undefined}>Tuning</button>
+          <button type="button" className="utility-tuning-btn" onClick={() => setDrawer(!drawer)} disabled={finished || roundOver} aria-expanded={drawer}
+            aria-controls={drawer ? 'tuning-drawer' : undefined}>调参</button>
         </div>
         <div className="timer" data-critical={remaining !== null && remaining <= tuning.tickSeconds}>
           <b>{bo3 ? `R${match.round}/3` : 'VS'}</b>
@@ -587,7 +587,7 @@ export function BattlePage({
       initialFocus={continueButton}
       onRequestClose={() => { setConfirmExit(null); runtime.resume() }}
       actions={confirmExit ? (
-        <>
+        <div className="pause-actions-grid pause-confirm-actions">
           <button type="button" className="secondary-button" onClick={() => setConfirmExit(null)}>取消</button>
           <button
             type="button"
@@ -598,7 +598,7 @@ export function BattlePage({
               else onExitHome()
             }}
           >确认离开对局</button>
-        </>
+        </div>
       ) : (
         <div className="pause-actions-grid">
           <button type="button" className="primary-button" onClick={() => runtime.resume()} ref={continueButton}>继续战斗</button>

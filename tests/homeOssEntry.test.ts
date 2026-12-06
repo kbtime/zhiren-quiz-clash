@@ -46,6 +46,8 @@ describe('HomePage OSS / offline entry (v1.11.0)', () => {
     expect(markup).toContain(`href="${OSS_REPO_URL}"`)
     expect(markup).toContain(`href="${OSS_OFFLINE_DOWNLOAD_URL}"`)
     expect(markup).toContain(`href="${OSS_SOURCE_ZIP_URL}"`)
+    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip')
+    expect(OSS_SOURCE_ZIP_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip')
     expect(markup).toContain('开源仓库')
     expect(markup).toContain('离线解压包')
     expect(markup).toContain('源码包')
@@ -55,7 +57,7 @@ describe('HomePage OSS / offline entry (v1.11.0)', () => {
 
   test('footer version line ends with the lhong copyright attribution', () => {
     const markup = html()
-    expect(markup).toMatch(/home-version[^>]*>v1\.11\.0 · [^<]+ · © lhong</)
+    expect(markup).toMatch(/home-version[^>]*>v1\.12\.0 · [^<]+ · © lhong</)
   })
 
   test('open-source modal stays unmounted until the entry is clicked', () => {
