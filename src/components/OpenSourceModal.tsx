@@ -209,10 +209,6 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
 
         <footer className="oss-modal-foot">
           <span>&copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · 保留所有署名与协议声明</span>
-          <button type="button" className="oss-modal-foot-close" onClick={onClose}>
-            <ArcadeIcon name="close" size={15} />
-            <span>关闭</span>
-          </button>
         </footer>
       </section>
     </div>

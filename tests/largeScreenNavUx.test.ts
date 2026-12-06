@@ -57,12 +57,12 @@ describe('v1.12.0 large-screen navigation UX baseline', () => {
     expect(BANK_MANAGER).toContain('backup-panel-foot-close')
   })
 
-  test('OpenSourceModal exposes header close pill plus footer close button', () => {
+  test('OpenSourceModal exposes only the header close pill (v1.14.2 footer dedupe)', () => {
     expect(OSS_MODAL).toContain('className="oss-modal-close modal-close-pill"')
     expect(OSS_MODAL).toContain('aria-label="关闭开源与离线版弹窗"')
-    expect(OSS_MODAL).toContain('className="oss-modal-foot-close"')
     expect(OSS_MODAL).toMatch(/oss-modal-close modal-close-pill[\s\S]{0,220}<span>关闭<\/span>/)
-    expect(OSS_MODAL).toMatch(/oss-modal-foot-close[\s\S]{0,200}<span>关闭<\/span>/)
+    expect(OSS_MODAL).not.toContain('oss-modal-foot-close')
+    expect((OSS_MODAL.match(/<span>关闭<\/span>/g) ?? []).length).toBe(1)
   })
 
   test('LobbyPage swaps the text arrow for arrow-left and adds explicit popover/rules exits', () => {
@@ -99,7 +99,7 @@ describe('v1.12.0 large-screen navigation UX baseline', () => {
     expect(pxValue(ruleBody('.lobby-rules-close-btn {'), 'min-height')).toBeGreaterThanOrEqual(40)
     expect(pxValue(ruleBody('.lobby-rules-apply-btn {'), 'min-height')).toBeGreaterThanOrEqual(44)
     expect(pxValue(ruleBody('.oss-modal-close {'), 'min-height')).toBeGreaterThanOrEqual(40)
-    expect(pxValue(ruleBody('.oss-modal-foot-close {'), 'min-height')).toBeGreaterThanOrEqual(40)
+    expect(ruleBody('.oss-modal-foot {')).toContain('justify-content: center')
     expect(pxValue(ruleBody('.utility button {'), 'min-height')).toBeGreaterThanOrEqual(34)
     expect(pxValue(ruleBody('.pause-actions-grid > button {'), 'min-height')).toBeGreaterThanOrEqual(44)
   })

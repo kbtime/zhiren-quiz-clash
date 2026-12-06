@@ -45,7 +45,7 @@ function ruleBody(selector: string): string {
   return CSS.slice(open, close)
 }
 
-describe('UserGuideModal (v1.14.1 homepage built-in guide)', () => {
+describe('UserGuideModal (v1.14.2 homepage built-in guide)', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
@@ -59,28 +59,35 @@ describe('UserGuideModal (v1.14.1 homepage built-in guide)', () => {
     expect((html.match(/data-guide-section=/g) ?? []).length).toBe(8)
     expect((html.match(/data-guide-target=/g) ?? []).length).toBe(8)
     expect(html).toContain('guide-modal-title')
-    expect(html).toContain('（v1.14.1）')
+    expect(html).toContain('（v1.14.2）')
     expect(html).toContain('快速上手')
     expect(html).toContain('题库管理中心')
     expect(html).toContain('常见问题')
   })
 
-  test('exposes back, close and footer close affordances with 44px+ large-screen targets', () => {
+  test('v1.14.2 keeps only the top-bar back/close exits with 44px+ large-screen targets', () => {
     const html = markup()
     expect(html).toContain('guide-back-btn')
     expect(html).toContain('aria-label="返回上一页"')
     expect(html).toContain('data-icon="arrow-left"')
     expect(html).toContain('guide-close-btn modal-close-pill')
     expect(html).toContain('aria-label="关闭使用指南"')
-    expect(html).toContain('<span>关闭指南</span>')
-    expect(SOURCE).toMatch(/guide-foot-close[\s\S]{0,220}<span>关闭指南<\/span>/)
+    expect(html).toContain('<span>关闭</span>')
+
+    // v1.14.2: no duplicate footer close — the bottom bar only carries copyright.
+    expect(html).not.toContain('guide-foot-close')
+    expect(html).not.toContain('关闭指南')
+    expect(SOURCE).not.toContain('guide-foot-close')
+    expect((html.match(/<span>关闭<\/span>/g) ?? []).length).toBe(1)
+    expect(html).toContain('保留所有署名与协议声明')
 
     const back = ruleBody('.guide-back-btn {')
     expect(Number(/min-height:\s*(\d+)px/.exec(back)?.[1])).toBeGreaterThanOrEqual(44)
-    const foot = ruleBody('.guide-foot-close {')
-    expect(Number(/min-height:\s*(\d+)px/.exec(foot)?.[1])).toBeGreaterThanOrEqual(40)
     const close = ruleBody('.modal-close-btn,')
     expect(Number(/min-height:\s*(\d+)px/.exec(close)?.[1])).toBeGreaterThanOrEqual(44)
+    const foot = ruleBody('.guide-modal-foot {')
+    expect(foot).toContain('justify-content: center')
+    expect(foot).toContain('text-align: center')
     const modal = ruleBody('.guide-modal {')
     expect(modal).toContain('width: min(1220px, 94vw)')
     expect(modal).toContain('height: min(88vh, 860px)')
@@ -258,14 +265,18 @@ describe('UserGuideModal (v1.14.1 homepage built-in guide)', () => {
     expect(jpg.includes(Buffer.from([0x08, 0x01, 0x02, 0x01, 0x02]))).toBe(true)
   })
 
-  test('archived standalone oss/user-guide.html mirrors v1.14.1 with zero sensitive words', () => {
+  test('archived standalone oss/user-guide.html mirrors v1.14.2 with zero sensitive words', () => {
     const guide = readFileSync(resolve(ROOT, 'oss/user-guide.html'), 'utf-8')
-    expect(guide).toContain('v1.14.1')
+    expect(guide).toContain('v1.14.2')
     expect(guide).toContain('使用指南')
     expect(guide).toContain('CC BY-NC-SA 4.0')
     expect(guide).toContain('仅 1.36 MiB')
     expect(guide).toContain('navigator.clipboard.writeText(text).then(done, legacyCopy)')
     expect(guide).toContain("document.execCommand('copy')")
+    // v1.14.2 dedupes the footer close: only the top-bar 返回 / 关闭 exits remain.
+    expect(guide).toContain('顶栏「返回 / 关闭」')
+    expect(guide).not.toContain('底栏「关闭指南」')
+    expect(guide).not.toContain('guide-foot-close')
 
     // v1.14.1: the author / WeChat card is the first content block, before 01.
     const spotlight = guide.indexOf('author-spotlight')

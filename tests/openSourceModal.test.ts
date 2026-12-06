@@ -105,14 +105,15 @@ describe('OSS / offline entry (v1.11.0)', () => {
     }
   })
 
-  test('v1.12.0 renders a labelled header close pill and a footer close button', () => {
+  test('v1.14.2 renders one labelled header close pill and no duplicate footer close', () => {
     const html = renderModal()
     expect(html).toContain('class="oss-modal-close modal-close-pill"')
     expect(html).toContain('aria-label="关闭开源与离线版弹窗"')
-    expect(html).toContain('class="oss-modal-foot-close"')
     expect(html).toMatch(/oss-modal-close modal-close-pill[\s\S]*?<span>关闭<\/span>/)
-    expect(html).toMatch(/oss-modal-foot-close[\s\S]*?<span>关闭<\/span>/)
-    expect((html.match(/<span>关闭<\/span>/g) ?? []).length).toBeGreaterThanOrEqual(2)
+    // v1.14.2: the footer close was removed; exactly one 关闭 affordance remains.
+    expect(html).not.toContain('oss-modal-foot-close')
+    expect((html.match(/<span>关闭<\/span>/g) ?? []).length).toBe(1)
+    expect(html).toContain('保留所有署名与协议声明')
   })
 
   test('v1.14.1 shows the compact author / WeChat strip between license points and downloads', () => {

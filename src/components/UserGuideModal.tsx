@@ -541,7 +541,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     <tr>
                       <td><strong>使用指南</strong>（顶栏 / 底栏）</td>
                       <td>随时打开本手册，8 大模块图文速查，在线版与 <code>file://</code> 离线版均可使用</td>
-                      <td>按 <code>Esc</code>、点击遮罩或底栏「关闭指南」都能退出</td>
+                      <td>按 <code>Esc</code>、点击遮罩或顶栏「返回 / 关闭」都能退出</td>
                     </tr>
                     <tr>
                       <td><strong>开源 &amp; 离线版</strong>（顶栏）</td>
@@ -945,11 +945,9 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
         </div>
 
         <footer className="guide-modal-foot">
-          <span className="guide-modal-copy">&copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL}</span>
-          <button type="button" className="guide-foot-close" onClick={onClose}>
-            <ArcadeIcon name="close" size={15} />
-            <span>关闭指南</span>
-          </button>
+          <span className="guide-modal-copy">
+            &copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · 保留所有署名与协议声明
+          </span>
         </footer>
       </section>
     </div>
