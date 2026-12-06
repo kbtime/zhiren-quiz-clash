@@ -43,6 +43,7 @@ export interface QuizPanelProps {
   aiWarning: boolean
   aiWarnRemainingMs: number
   aiProgressPercent: number
+  aiMoodText: string
   ultUrgent: boolean
   runtime: BattleRuntime
   voice: boolean
@@ -71,6 +72,7 @@ export const QuizPanel = memo(function QuizPanel({
   aiWarning,
   aiWarnRemainingMs,
   aiProgressPercent,
+  aiMoodText,
   ultUrgent,
   runtime,
   voice,
@@ -117,7 +119,7 @@ export const QuizPanel = memo(function QuizPanel({
           aria-label={voice ? 'EN 英文朗读' : 'EN 暂无可用离线英语语音'} onClick={() => speak(text)}>
           <ArcadeIcon name="volume-on" size={14} /> EN 朗读
         </button>}
-        {isAi && <span className="ai-live-tag" aria-live="off">{locked ? 'AI 失误硬直' : fighting ? 'AI 读题思考中' : 'AI 待命'}</span>}
+        {isAi && <span className="ai-live-tag" aria-live="off">{locked ? 'AI 失误硬直' : fighting ? aiMoodText : 'AI 待命'}</span>}
       </div>
       <div className="question-line" aria-hidden={introCovered ? true : undefined}>
         <strong className={'question-stem stem-' + stemSize}>{current.question.stem}</strong>

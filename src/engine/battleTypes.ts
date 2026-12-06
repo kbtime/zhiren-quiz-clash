@@ -140,11 +140,24 @@ export type AiUlt =
   | Readonly<{ kind: 'EMPTY' }>
   | Readonly<{ kind: 'WARNING'; remainingTicks: number; totalTicks: number }>
 
+export type AiMood = 'steady' | 'flow' | 'clutch' | 'rattled' | 'breaker'
+
 export interface AiState {
   readonly rng: number
   readonly difficulty: Difficulty
   readonly think: AiThink
   readonly ult: AiUlt
+  // v1.13.0 deterministic "human-like" bookkeeping. Every field is derived only
+  // from the engine state plus AiState.rng, never from wall-clock time.
+  readonly mood: AiMood
+  readonly streakCorrect: number
+  readonly streakWrong: number
+  readonly rattledQuestionsLeft: number
+  // Most recent completed P1 answer durations in ticks (max 5). Recorded by the
+  // engine only when a real P1 ANSWER intent is applied; AI never peeks at an
+  // in-flight key press.
+  readonly p1AnswerSamplesTicks: readonly number[]
+  readonly ultHoldSinceTick: number | null
 }
 
 export interface RoundRecord {

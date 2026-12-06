@@ -25,38 +25,69 @@ export const ROUND_MS_OPTIONS = [60_000, 90_000, 120_000, null] as const
 export const QUESTION_MS_OPTIONS = [null, 15_000, 20_000] as const
 export const MISTAKE_HEAL_OPTIONS = [0, 50, 65, 80, 100] as const
 
+// v1.13.0 PVE human-like AI presets.
+// thinkBaseMs/thinkJitterMs define the raw reading-time band before complexity,
+// mood and player-pace modulation; the opponent module always re-clamps the
+// final per-question think time to the human floor (>= 1350ms) and every ult
+// warning to the fairness floor (>= 450ms).
 export const AI_PRESETS = {
   easy: {
     label: '新手 · Rookie',
     shortLabel: '新手',
-    tagline: '稳健慢速 · 适合热身体验',
-    thinkBaseMs: 5800,
-    thinkJitterMs: 1000,
-    accuracy: 0.7,
-    ultMinMs: 1500,
-    ultMaxMs: 2500,
+    tagline: '友好陪练 · 慢速读题留足反应',
+    thinkBaseMs: 5200,
+    thinkJitterMs: 1100,
+    accuracy: 0.68,
+    ultMinMs: 1400,
+    ultMaxMs: 2200,
+    ultUrgentMinMs: 1100,
+    ultUrgentMaxMs: 1600,
+    ultHoldMaxMs: 0,
   },
   normal: {
     label: '进阶 · Challenger',
     shortLabel: '进阶',
-    tagline: '快攻博弈 · 攻防节奏均衡',
-    thinkBaseMs: 4000,
+    tagline: '弹性博弈 · 会等破盾也懂斩杀',
+    thinkBaseMs: 3150,
     thinkJitterMs: 800,
     accuracy: 0.8,
-    ultMinMs: 800,
-    ultMaxMs: 1400,
+    ultMinMs: 750,
+    ultMaxMs: 1300,
+    ultUrgentMinMs: 600,
+    ultUrgentMaxMs: 850,
+    ultHoldMaxMs: 1800,
   },
   hard: {
     label: '宗师 · Master',
     shortLabel: '宗师',
-    tagline: '高压连击 · 极速破盾压制',
-    thinkBaseMs: 3200,
-    thinkJitterMs: 600,
-    accuracy: 0.86,
-    ultMinMs: 400,
-    ultMaxMs: 800,
+    tagline: '高压竞技 · 破盾蓄力后再交必杀',
+    thinkBaseMs: 2000,
+    thinkJitterMs: 450,
+    accuracy: 0.89,
+    ultMinMs: 500,
+    ultMaxMs: 750,
+    ultUrgentMinMs: 450,
+    ultUrgentMaxMs: 620,
+    ultHoldMaxMs: 3200,
   },
 } as const
+
+export type AiDifficulty = keyof typeof AI_PRESETS
+export type AiPreset = typeof AI_PRESETS[AiDifficulty]
+
+// Per-character lightweight personality weights. The amplitude is deliberately
+// kept inside +/- 8-10% so no fighter breaks the difficulty calibration.
+export const AI_CHARACTER_PROFILES = {
+  gale: { speedFactor: 0.92, accuracyDelta: -0.02, ultFactor: 0.95 },
+  spark: { speedFactor: 0.92, accuracyDelta: -0.02, ultFactor: 0.95 },
+  aegis: { speedFactor: 1.06, accuracyDelta: 0.03, ultFactor: 1.05 },
+  astra: { speedFactor: 1.06, accuracyDelta: 0.03, ultFactor: 1.05 },
+  ignis: { speedFactor: 0.97, accuracyDelta: 0, ultFactor: 0.9 },
+  'zero-x': { speedFactor: 0.97, accuracyDelta: 0, ultFactor: 0.9 },
+} as const satisfies Readonly<Record<'astra' | 'gale' | 'ignis' | 'aegis' | 'zero-x' | 'spark',
+  Readonly<{ speedFactor: number; accuracyDelta: number; ultFactor: number }>>>
+
+export type AiCharacterProfile = typeof AI_CHARACTER_PROFILES[keyof typeof AI_CHARACTER_PROFILES]
 
 export const DEFAULT_TUNING = {
   introMs: 2850,

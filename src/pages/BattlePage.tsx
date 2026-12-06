@@ -19,7 +19,7 @@ import { UltBurstOrb } from '../components/ui/UltBurstOrb'
 import type { UltOrbVisualState } from '../components/ui/UltBurstOrb'
 import { EnergySegments } from '../components/ui/UltGaugeButton'
 import { CHARACTERS } from '../data/characters'
-import { aiThinkProgress } from '../engine/aiOpponent'
+import { aiMoodLabel, aiThinkProgress } from '../engine/aiOpponent'
 import type { AudioEngine } from '../engine/audioEngine'
 import { getIntroBeat, isStunned, isUltUrgent, secondsLeft } from '../engine/battleEngine'
 import { BattleRuntime } from '../engine/battleRuntime'
@@ -380,6 +380,7 @@ export function BattlePage({
   const p1StunRem = p1Stunned ? (p1.stunUntilTick! - state.fightTick) * STEP_MS : 0
   const p2StunRem = p2Stunned ? (p2.stunUntilTick! - state.fightTick) * STEP_MS : 0
   const p2IsAi = state.config.mode === 'PVE' && state.ai !== null
+  const aiMoodText = p2IsAi ? (fighting ? aiMoodLabel(state) : 'AI 待命') : ''
   const p1Urgent = isUltUrgent(state, 'P1')
   const p2Urgent = !p2IsAi && isUltUrgent(state, 'P2')
 
@@ -543,6 +544,7 @@ export function BattlePage({
         aiWarning={false}
         aiWarnRemainingMs={0}
         aiProgressPercent={0}
+        aiMoodText=""
         ultUrgent={p1Urgent}
         runtime={runtime}
         voice={voiceEnabled}
@@ -571,6 +573,7 @@ export function BattlePage({
         aiWarning={p2IsAi && state.ai?.ult.kind === 'WARNING'}
         aiWarnRemainingMs={aiWarnMs}
         aiProgressPercent={aiProgressPercent}
+        aiMoodText={aiMoodText}
         ultUrgent={p2Urgent}
         runtime={runtime}
         voice={voiceEnabled}

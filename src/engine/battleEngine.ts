@@ -16,6 +16,9 @@ type Draft = {
 }
 type Transaction = { draft: Draft; emit: (event: EventData) => void }
 
+// How many completed P1 answer durations the AI is allowed to remember.
+const P1_SAMPLE_LIMIT = 5
+
 function snapshot(config: BattleConfig): BattleConfig {
   if (!config.matchId || !Number.isFinite(config.seed) || !Number.isInteger(config.maxHp) || config.maxHp < 1 ||
       !Number.isInteger(config.mistakeHeal) || config.mistakeHeal < 0 ||
@@ -154,6 +157,8 @@ function updateQuestion(tx: Transaction, side: Side) {
     fighter = { ...fighter, stunUntilTick: null, stunDuration: 0 }
     setFighter(draft, side, fighter)
     emit({ type: 'STUN_ENDED', side })
+    // Recovering from the stun shakes the AI: the next question runs rattled.
+    if (side === 'P2' && draft.ai) draft.ai = { ...draft.ai, rattledQuestionsLeft: 1 }
   }
   if (slot.kind === 'FEEDBACK' && now >= slot.switchTick) {
     drawNext(tx, side, slot.openTick)
@@ -358,6 +363,22 @@ function applyAnswer(tx: Transaction, intent: Extract<BattleIntent, { type: 'ANS
   emit({ type: 'ANSWER', side, token: slot.current.token, choice, correct, combo })
   if (reforged) emit({ type: 'SHIELD_REFORGED', side })
   if (reachedFull) emit({ type: 'ULT_READY', side })
+  if (draft.ai) {
+    if (side === 'P1') {
+      // Only a completed P1 answer is ever observed; an in-flight press stays hidden.
+      // Cap a single ambushed/idle answer so one AFK question cannot skew the recent-5 pace window.
+      const sample = Math.min(ticks(15_000), Math.max(0, fightTick - slot.openTick))
+      const samples = [...draft.ai.p1AnswerSamplesTicks, sample].slice(-P1_SAMPLE_LIMIT)
+      draft.ai = { ...draft.ai, p1AnswerSamplesTicks: samples }
+    } else if (draft.config.mode === 'PVE') {
+      draft.ai = {
+        ...draft.ai,
+        streakCorrect: correct ? draft.ai.streakCorrect + 1 : 0,
+        streakWrong: correct ? 0 : draft.ai.streakWrong + 1,
+        rattledQuestionsLeft: 0,
+      }
+    }
+  }
   if (reveal === 0) drawNext(tx, side, fightTick + stunDuration)
   return { side, correct, combo }
 }
@@ -452,7 +473,7 @@ function fighting(tx: Transaction, intents: readonly BattleIntent[]) {
       stats: { ...fighter.stats, ults: fighter.stats.ults + 1 },
     })
     if (side === 'P2' && draft.ai) {
-      draft.ai = { ...draft.ai, ult: { kind: 'EMPTY' } }
+      draft.ai = { ...draft.ai, ult: { kind: 'EMPTY' }, ultHoldSinceTick: null }
     }
     transition(tx, { kind: 'ULT_CUTSCENE', elapsed: 0, cast })
     emit({ type: 'ULT_START', cast })
@@ -479,6 +500,8 @@ function step(tx: Transaction, intents: readonly BattleIntent[]) {
         draft.phase = { ...phase, elapsed: phase.elapsed + 1 }
       } else {
         hit(tx, phase.cast.side, 'ULT', phase.cast.rawDamage, phase.cast.characterId)
+        // Taking a full P1 ultimate leaves the AI shaken for the next question.
+        if (phase.cast.side === 'P1' && draft.ai) draft.ai = { ...draft.ai, rattledQuestionsLeft: 1 }
         if (draft.fighters[otherSide(phase.cast.side)].hp === 0) finish(tx, 'KO', true)
         else transition(tx, { kind: 'FIGHTING' })
       }

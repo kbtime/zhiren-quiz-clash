@@ -57,7 +57,7 @@ describe('HomePage OSS / offline entry (v1.11.0)', () => {
 
   test('footer version line ends with the lhong copyright attribution', () => {
     const markup = html()
-    expect(markup).toMatch(/home-version[^>]*>v1\.12\.0 · [^<]+ · © lhong</)
+    expect(markup).toMatch(/home-version[^>]*>v1\.13\.0 · [^<]+ · © lhong</)
   })
 
   test('open-source modal stays unmounted until the entry is clicked', () => {

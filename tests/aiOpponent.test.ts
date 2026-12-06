@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { AI_PRESETS, DEFAULT_TUNING, STEP_MS } from '../src/config/tuning'
-import { aiThinkProgress } from '../src/engine/aiOpponent'
+import { HUMAN_THINK_FLOOR_MS, ULT_WARNING_FLOOR_MS, aiThinkProgress } from '../src/engine/aiOpponent'
 import { createBattle, reduceBattle } from '../src/engine/battleEngine'
 import type { BattleEvent, Difficulty } from '../src/engine/battleTypes'
 import { config, match } from './fixtures'
@@ -69,14 +69,15 @@ test.each(['easy', 'normal', 'hard'] as const)(
     game.step(DEFAULT_TUNING.introMs)
     expect(game.state().ai?.difficulty).toBe(difficulty)
 
-    // Verify first scheduled think duration is strictly inside [base - jitter, base + jitter]
+    // v1.13.0: think time is complexity/mood/pace modulated but must always stay
+    // above the human floor and inside a sane max envelope.
     game.step(10)
     const firstThink = game.state().ai?.think
     expect(firstThink?.kind).toBe('THINKING')
     if (firstThink?.kind === 'THINKING') {
       const ms = (firstThink.dueTick - firstThink.startTick) * STEP_MS
-      expect(ms).toBeGreaterThanOrEqual(preset.thinkBaseMs - preset.thinkJitterMs)
-      expect(ms).toBeLessThanOrEqual(preset.thinkBaseMs + preset.thinkJitterMs + STEP_MS)
+      expect(ms).toBeGreaterThanOrEqual(HUMAN_THINK_FLOOR_MS)
+      expect(ms).toBeLessThanOrEqual((preset.thinkBaseMs + preset.thinkJitterMs) * 2.5)
       // Mid-think progress is strictly between 0 and 1
       game.step(Math.floor(ms / 2))
       expect(aiThinkProgress(game.state())).toBeGreaterThan(0.2)
@@ -94,7 +95,7 @@ test.each(['easy', 'normal', 'hard'] as const)(
     expect(warnings.length).toBeGreaterThanOrEqual(1)
     for (const w of warnings) {
       const warnMs = w.durationTicks * STEP_MS
-      expect(warnMs).toBeGreaterThanOrEqual(preset.ultMinMs)
+      expect(warnMs).toBeGreaterThanOrEqual(ULT_WARNING_FLOOR_MS)
       expect(warnMs).toBeLessThanOrEqual(preset.ultMaxMs + STEP_MS)
     }
 
