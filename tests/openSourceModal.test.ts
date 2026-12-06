@@ -7,6 +7,7 @@ import { OpenSourceModal } from '../src/components/OpenSourceModal'
 import { ArcadeIcon } from '../src/components/ui/ArcadeIcon'
 import {
   APP_AUTHOR,
+  APP_AUTHOR_DISPLAY,
   APP_LICENSE,
   APP_LICENSE_LABEL,
   OSS_DOWNLOAD_CENTER_URL,
@@ -14,6 +15,7 @@ import {
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
   OSS_SOURCE_ZIP_URL,
+  WECHAT_OFFICIAL_ACCOUNT,
   createQuizClashMeta,
 } from '../src/config/ossInfo'
 
@@ -111,6 +113,26 @@ describe('OSS / offline entry (v1.11.0)', () => {
     expect(html).toMatch(/oss-modal-close modal-close-pill[\s\S]*?<span>关闭<\/span>/)
     expect(html).toMatch(/oss-modal-foot-close[\s\S]*?<span>关闭<\/span>/)
     expect((html.match(/<span>关闭<\/span>/g) ?? []).length).toBeGreaterThanOrEqual(2)
+  })
+
+  test('v1.14.1 shows the compact author / WeChat strip between license points and downloads', () => {
+    const html = renderModal()
+    const strip = html.indexOf('oss-author-strip')
+    const downloads = html.indexOf('oss-download-grid')
+    expect(strip, 'author strip missing').toBeGreaterThan(-1)
+    expect(downloads, 'download grid missing').toBeGreaterThan(-1)
+    expect(strip, 'author strip must sit before the download grid').toBeLessThan(downloads)
+
+    expect(html).toContain('data-oss-author="true"')
+    expect(html).toContain('本系统由')
+    expect(html).toContain('廖宏（lhong）')
+    expect(html).toContain('宏大大的AI幻觉')
+    expect(html).toContain('公众号：宏大大的AI幻觉')
+    expect(html).toContain('微信扫码关注 · 获取更新与更多服务')
+    expect(html).toContain('原创独立开发')
+    expect(html).toMatch(/<img[^>]*src="[^"]*wechat-qr\.jpg"[^>]*width="104"[^>]*height="104"/)
+    expect(APP_AUTHOR_DISPLAY).toBe('廖宏（lhong）')
+    expect(WECHAT_OFFICIAL_ACCOUNT).toBe('宏大大的AI幻觉')
   })
 
   test('closed modal renders nothing', () => {

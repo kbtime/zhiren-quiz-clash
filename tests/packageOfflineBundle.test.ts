@@ -63,8 +63,14 @@ describe('package-offline-bundle.py --dist passthrough', () => {
     expect(readZipMember(zipPath, HTML_MEMBER)).toContain(sentinel)
 
     // The approved standalone guide ships at the top level of the offline zip.
-    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('v1.14.0')
+    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain(`v${VERSION}`)
     expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('CC BY-NC-SA 4.0')
+    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('廖宏（lhong）')
+    expect(readZipMember(zipPath, GUIDE_MEMBER)).toContain('data:image/jpeg;base64,')
+    const usage = readZipMember(zipPath, `quiz-clash-offline-v${VERSION}/使用说明.txt`)
+    expect(usage).toContain('版权与作者：本系统由廖宏（lhong）独立设计并开发完成')
+    expect(usage).toContain('Copyright (c) 2026 廖宏 (lhong)')
+    expect(usage).toContain('微信公众号【宏大大的AI幻觉】')
     const members = listZipMembers(zipPath)
     expect(members).toContain(GUIDE_MEMBER)
     expect(members).toContain(`quiz-clash-offline-v${VERSION}/使用说明.txt`)

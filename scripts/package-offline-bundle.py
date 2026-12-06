@@ -32,6 +32,8 @@ GUIDE_NAME = "使用指南.html"
 README_NAME = "使用说明.txt"
 SAMPLE_DIR = "示例题库模板"
 FIXED_AUTHOR = "lhong"
+FIXED_AUTHOR_DISPLAY = "廖宏（lhong）"
+FIXED_WECHAT_ACCOUNT = "宏大大的AI幻觉"
 FIXED_LICENSE = "CC BY-NC-SA 4.0"
 
 EXCLUDED_NAMES = {".DS_Store", "Thumbs.db"}
@@ -58,6 +60,7 @@ def read_version(repo_root: Path) -> str:
 def usage_guide(version: str) -> str:
     return f"""智刃对决 · QUIZ CLASH 离线解压版 使用说明
 版本：v{version}
+版权与作者：本系统由{FIXED_AUTHOR_DISPLAY}独立设计并开发完成 · Copyright (c) 2026 廖宏 (lhong) · 欢迎关注微信公众号【{FIXED_WECHAT_ACCOUNT}】获取更新与更多服务
 版权：Copyright (c) 2026 {FIXED_AUTHOR}
 协议：{FIXED_LICENSE}（知识共享 署名-非商业性使用-相同方式共享 4.0 国际）
 

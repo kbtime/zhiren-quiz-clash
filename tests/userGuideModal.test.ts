@@ -1,11 +1,14 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import {
+  APP_AUTHOR,
+  APP_AUTHOR_DISPLAY,
+  WECHAT_OFFICIAL_ACCOUNT,
   OSS_DOWNLOAD_CENTER_URL,
   OSS_OFFLINE_DOWNLOAD_URL,
   OSS_ONLINE_URL,
@@ -42,7 +45,7 @@ function ruleBody(selector: string): string {
   return CSS.slice(open, close)
 }
 
-describe('UserGuideModal (v1.14.0 homepage built-in guide)', () => {
+describe('UserGuideModal (v1.14.1 homepage built-in guide)', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
@@ -56,7 +59,7 @@ describe('UserGuideModal (v1.14.0 homepage built-in guide)', () => {
     expect((html.match(/data-guide-section=/g) ?? []).length).toBe(8)
     expect((html.match(/data-guide-target=/g) ?? []).length).toBe(8)
     expect(html).toContain('guide-modal-title')
-    expect(html).toContain('（v1.14.0）')
+    expect(html).toContain('（v1.14.1）')
     expect(html).toContain('快速上手')
     expect(html).toContain('题库管理中心')
     expect(html).toContain('常见问题')
@@ -199,14 +202,85 @@ describe('UserGuideModal (v1.14.0 homepage built-in guide)', () => {
     )
   })
 
-  test('archived standalone oss/user-guide.html mirrors v1.14.0 with zero sensitive words', () => {
+  test('v1.14.1 leads with the author / WeChat spotlight before chapter 01', () => {
+    const html = markup()
+    const spotlight = html.indexOf('guide-author-spotlight')
+    const chapterOne = html.indexOf('01. 快速上手')
+    expect(spotlight, 'author spotlight missing').toBeGreaterThan(-1)
+    expect(chapterOne, 'chapter 01 missing').toBeGreaterThan(-1)
+    expect(spotlight, 'spotlight must precede 01. 快速上手').toBeLessThan(chapterOne)
+
+    expect(html).toContain('data-guide-author="true"')
+    expect(html).toContain('本系统由')
+    expect(html).toContain('廖宏（lhong）')
+    expect(html).toContain('宏大大的AI幻觉')
+    expect(html).toContain('公众号：宏大大的AI幻觉')
+    expect(html).toContain('微信扫码关注 · 获取更新与更多服务')
+    expect(html).toContain('原创独立开发')
+    expect(html).toContain('CC BY-NC-SA 4.0')
+    expect(html).toContain('data-guide-spotlight="true"')
+    expect(html).toMatch(/<img[^>]*src="[^"]*wechat-qr\.jpg"[^>]*width="136"[^>]*height="136"/)
+
+    // Pure-white quiet zone frame, no filter / overlay on the QR bitmap.
+    const frame = ruleBody('.guide-author-qr-frame {')
+    expect(frame).toContain('background: #ffffff')
+    expect(frame).toContain('padding: 6px')
+    expect(frame).toContain('border-radius: 10px')
+    expect(ruleBody('.guide-author-qr-frame img {')).toContain('width: 136px')
+
+    expect(APP_AUTHOR).toBe('lhong')
+    expect(APP_AUTHOR_DISPLAY).toBe('廖宏（lhong）')
+    expect(WECHAT_OFFICIAL_ACCOUNT).toBe('宏大大的AI幻觉')
+  })
+
+  test('public oss README leads with the copyright + WeChat QR block', () => {
+    // Private repo keeps oss/README.oss.md; the sanitised export renames it to README.md.
+    const readmePath = resolve(ROOT, 'oss/README.oss.md')
+    const readme = readFileSync(existsSync(readmePath) ? readmePath : resolve(ROOT, 'README.md'), 'utf-8')
+    const block = readme.indexOf('版权声明与公众号')
+    const features = readme.indexOf('特性一览')
+    expect(block, 'README copyright block missing').toBeGreaterThan(-1)
+    expect(features, 'README features section missing').toBeGreaterThan(-1)
+    expect(block, 'README copyright block must precede 特性一览').toBeLessThan(features)
+    expect(readme).toContain('本系统由 廖宏（lhong） 独立设计并开发完成')
+    expect(readme).toContain('宏大大的AI幻觉')
+    expect(readme).toContain('<img src="./src/assets/wechat-qr.jpg" alt="微信公众号：宏大大的AI幻觉" width="168" />')
+  })
+
+  test('ships the lossless 258x258 baseline JPEG source of truth', () => {
+    const jpg = readFileSync(resolve(ROOT, 'src/assets/wechat-qr.jpg'))
+    expect(jpg.length).toBe(28776)
+    expect(jpg.subarray(0, 2)).toEqual(Buffer.from([0xff, 0xd8]))
+    // SOF0 (0xFFC0) = baseline sequential; SOF2 (0xFFC2) would be progressive.
+    expect(jpg.includes(Buffer.from([0xff, 0xc0]))).toBe(true)
+    expect(jpg.includes(Buffer.from([0xff, 0xc2]))).toBe(false)
+    // 258 x 258 encoded in the SOF0 segment.
+    expect(jpg.includes(Buffer.from([0x08, 0x01, 0x02, 0x01, 0x02]))).toBe(true)
+  })
+
+  test('archived standalone oss/user-guide.html mirrors v1.14.1 with zero sensitive words', () => {
     const guide = readFileSync(resolve(ROOT, 'oss/user-guide.html'), 'utf-8')
-    expect(guide).toContain('v1.14.0')
+    expect(guide).toContain('v1.14.1')
     expect(guide).toContain('使用指南')
     expect(guide).toContain('CC BY-NC-SA 4.0')
-    expect(guide).toContain('仅 1.32 MiB')
+    expect(guide).toContain('仅 1.36 MiB')
     expect(guide).toContain('navigator.clipboard.writeText(text).then(done, legacyCopy)')
     expect(guide).toContain("document.execCommand('copy')")
+
+    // v1.14.1: the author / WeChat card is the first content block, before 01.
+    const spotlight = guide.indexOf('author-spotlight')
+    const chapterOne = guide.indexOf('01. 快速上手')
+    expect(spotlight, 'standalone spotlight missing').toBeGreaterThan(-1)
+    expect(chapterOne, 'standalone chapter 01 missing').toBeGreaterThan(-1)
+    expect(spotlight, 'standalone spotlight must precede 01. 快速上手').toBeLessThan(chapterOne)
+    expect(guide).toContain('廖宏（lhong）')
+    expect(guide).toContain('宏大大的AI幻觉')
+    expect(guide).toContain('公众号：宏大大的AI幻觉')
+    expect(guide).toContain('data:image/jpeg;base64,')
+    // Exactly one embedded QR data URI keeps the offline guide single-sourced.
+    expect((guide.match(/data:image\/jpeg;base64,/g) ?? []).length).toBe(1)
+    expect(guide).not.toMatch(/<img[^>]+src="https?:/)
+
     // Build the forbidden-token matcher from fragments so this public test file
     // never carries the literal internal hosts / paths that the export gate scans for.
     const forbiddenTokens = new RegExp(

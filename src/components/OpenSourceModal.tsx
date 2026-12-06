@@ -1,13 +1,16 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import { useEffect } from 'react'
+import wechatQrUrl from '../assets/wechat-qr.jpg'
 import {
   APP_AUTHOR,
+  APP_AUTHOR_DISPLAY,
   APP_LICENSE_LABEL,
   OSS_OFFLINE_DOWNLOAD_URL,
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
   OSS_SOURCE_ZIP_URL,
+  WECHAT_OFFICIAL_ACCOUNT,
 } from '../config/ossInfo'
 import { ArcadeIcon } from './ui/ArcadeIcon'
 import type { ArcadeIconName } from './ui/ArcadeIcon'
@@ -142,6 +145,37 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
             </article>
           ))}
         </div>
+
+        <aside className="oss-author-strip" data-oss-author="true" aria-label="版权声明与微信公众号">
+          <div className="oss-author-text">
+            <div className="oss-author-badges">
+              <span className="oss-author-badge oss-author-badge-gold">原创独立开发</span>
+              <span className="oss-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+              <span className="oss-author-badge oss-author-badge-license">{APP_LICENSE_LABEL}</span>
+            </div>
+            <strong className="oss-author-title">
+              本系统由 {APP_AUTHOR_DISPLAY} 独立设计并开发完成
+            </strong>
+            <p>
+              《智刃对决 · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权；个人学习、家庭亲子与学校课堂免费教学可放心使用，禁止任何未经书面授权的商业使用。题库定制、版本更新、AI 教育工具交流或商业授权合作，欢迎微信扫码关注公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+            </p>
+          </div>
+          <figure className="oss-author-qr">
+            <span className="oss-author-qr-frame">
+              <img
+                src={wechatQrUrl}
+                alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+                width={104}
+                height={104}
+                decoding="async"
+              />
+            </span>
+            <figcaption>
+              <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
+              <span>微信扫码关注 · 获取更新与更多服务</span>
+            </figcaption>
+          </figure>
+        </aside>
 
         <div className="oss-download-grid">
           {DOWNLOAD_LINKS.map((link) => (

@@ -14,6 +14,7 @@ import { HomePage } from '../src/pages/HomePage'
 import type { HomePageProps } from '../src/pages/HomePage'
 
 const noop = () => {}
+const VERSION = (JSON.parse(readFileSync(resolve(__dirname, '..', 'package.json'), 'utf-8')) as { version: string }).version
 
 function html(props: Partial<HomePageProps> = {}): string {
   return renderToStaticMarkup(createElement(HomePage, {
@@ -86,7 +87,7 @@ describe('HomePage OSS / offline entry (v1.11.0)', () => {
 
   test('footer version line ends with the lhong copyright attribution', () => {
     const markup = html()
-    expect(markup).toMatch(/home-version[^>]*>v1\.14\.0 · [^<]+ · © lhong</)
+    expect(markup).toMatch(new RegExp(`home-version[^>]*>v${VERSION.replace(/\./g, '\\.')} · [^<]+ · © lhong<`))
   })
 
   test('open-source modal stays unmounted until the entry is clicked', () => {

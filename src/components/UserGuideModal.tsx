@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import wechatQrUrl from '../assets/wechat-qr.jpg'
 import {
   APP_AUTHOR,
+  APP_AUTHOR_DISPLAY,
   APP_LICENSE_LABEL,
   OSS_DOWNLOAD_CENTER_URL,
   OSS_OFFLINE_DOWNLOAD_URL,
@@ -11,6 +13,7 @@ import {
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
   OSS_SOURCE_ZIP_URL,
+  WECHAT_OFFICIAL_ACCOUNT,
 } from '../config/ossInfo'
 import { SKILL_INSTALL_DOC_URL, SKILL_INSTALL_PROMPT, SKILL_PAGE_URL } from '../config/skillInfo'
 import { AI_CHARACTER_PROFILES, AI_PRESETS } from '../config/tuning'
@@ -221,7 +224,9 @@ function difficultyAccuracy(difficulty: AiDifficulty): string {
 }
 
 export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
-  const [activeSection, setActiveSection] = useState<string>(GUIDE_SECTIONS[0]!.id)
+  // v1.14.1: the guide opens scrolled to the top so the copyright / WeChat
+  // spotlight card is the very first thing visitors see.
+  const [activeSection, setActiveSection] = useState<string>('author')
   const [templateTab, setTemplateTab] = useState<GuideTemplateTabId>('csv')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const bodyRef = useRef<HTMLDivElement | null>(null)
@@ -268,9 +273,25 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
     }
   }
 
+  const handleJumpSpotlight = () => {
+    setActiveSection('author')
+    const container = bodyRef.current
+    if (!container) return
+    if (typeof container.scrollTo === 'function') {
+      container.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      container.scrollTop = 0
+    }
+  }
+
   const handleBodyScroll = () => {
     const container = bodyRef.current
     if (!container) return
+    // The spotlight sits above the hero; treat the first ~120px as "00 版权与公众号".
+    if (container.scrollTop < 120) {
+      setActiveSection('author')
+      return
+    }
     const threshold = container.scrollTop + 96
     let current = GUIDE_SECTIONS[0]!.id
     for (const section of GUIDE_SECTIONS) {
@@ -347,6 +368,19 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
             <p className="guide-toc-title">目录导航</p>
             <ul className="guide-toc-list">
+              <li>
+                <button
+                  type="button"
+                  className="guide-toc-link"
+                  data-guide-spotlight="true"
+                  data-active={activeSection === 'author' ? 'true' : 'false'}
+                  aria-current={activeSection === 'author' ? 'true' : undefined}
+                  onClick={handleJumpSpotlight}
+                >
+                  <span className="guide-toc-num">00</span>
+                  <span>版权与公众号</span>
+                </button>
+              </li>
               {GUIDE_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <button
@@ -381,6 +415,40 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
           </aside>
 
           <div className="guide-body" ref={bodyRef} onScroll={handleBodyScroll}>
+            <aside className="guide-author-spotlight" data-guide-author="true" aria-label="版权声明与微信公众号">
+              <div className="guide-author-main">
+                <div className="guide-author-badges">
+                  <span className="guide-author-badge guide-author-badge-gold">原创独立开发</span>
+                  <span className="guide-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+                  <span className="guide-author-badge guide-author-badge-license">{APP_LICENSE_LABEL}</span>
+                </div>
+                <h2 className="guide-author-title">
+                  本系统由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立设计并开发完成
+                </h2>
+                <p className="guide-author-desc">
+                  《智刃对决 · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权。本项目按 <strong>{APP_LICENSE_LABEL}</strong> 协议开源共享——<strong>个人学习、家庭亲子与学校课堂免费教学可放心使用</strong>，衍生修改须同等开源并保留原作者署名，禁止任何未经书面授权的商业使用。
+                </p>
+                <p className="guide-author-desc">
+                  有更多学科题库定制需求、版本更新获取、AI 教育工具交流，或洽谈商业授权与合作，欢迎微信扫码关注右侧公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+                </p>
+              </div>
+              <figure className="guide-author-qr">
+                <span className="guide-author-qr-frame">
+                  <img
+                    src={wechatQrUrl}
+                    alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+                    width={136}
+                    height={136}
+                    decoding="async"
+                  />
+                </span>
+                <figcaption>
+                  <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
+                  <span>微信扫码关注 · 获取更新与更多服务</span>
+                </figcaption>
+              </figure>
+            </aside>
+
             <header className="guide-hero">
               <span className="guide-hero-eyebrow">
                 <ArcadeIcon name="bolt" size={14} />

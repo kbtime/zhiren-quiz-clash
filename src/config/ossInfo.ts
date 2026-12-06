@@ -9,6 +9,10 @@
  * metadata never drift apart.
  */
 export const APP_AUTHOR = 'lhong'
+/** Human-readable author name used by the v1.14.1 copyright spotlights. */
+export const APP_AUTHOR_DISPLAY = '廖宏（lhong）'
+/** Official WeChat account that publishes updates, bank templates and licensing. */
+export const WECHAT_OFFICIAL_ACCOUNT = '宏大大的AI幻觉'
 export const APP_LICENSE = 'CC-BY-NC-SA-4.0'
 export const APP_LICENSE_LABEL = 'CC BY-NC-SA 4.0'
 export const OSS_REPO_URL = 'https://github.com/kbtime/zhiren-quiz-clash'
